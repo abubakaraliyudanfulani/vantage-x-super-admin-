@@ -1,6 +1,5 @@
 
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { verifySuperAdminAccess } from "@/lib/auth/super-admin";
 import DashboardNavigation from "@/components/dashboard-navigation";
