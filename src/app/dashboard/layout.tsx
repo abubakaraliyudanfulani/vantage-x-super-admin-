@@ -1,7 +1,9 @@
 
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { verifySuperAdminAccess } from "@/lib/auth/super-admin";
+import DashboardNavigation from "@/components/dashboard-navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -18,5 +20,10 @@ export default async function DashboardLayout({
     redirect("/login");
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      <DashboardNavigation />
+      {children}
+    </>
+  );
 }
