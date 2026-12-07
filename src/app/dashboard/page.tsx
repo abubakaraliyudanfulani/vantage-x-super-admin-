@@ -294,9 +294,9 @@ export default function DashboardPage() {
 
         <div className="department-card-footer">
           <span>
-            {department.name === "Website Management"
-              ? "Open department workspace"
-              : "Department workspace"}
+            {departmentRoutes[department.name]
+  ? "Open department workspace"
+  : "Department workspace"}
           </span>
           <ArrowUpRight size={16} />
         </div>
