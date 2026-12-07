@@ -267,7 +267,58 @@ export default function DashboardPage() {
             <span className="department-count">16 DIVISIONS</span>
           </section>
 
-          <section className="department-grid">
+          
+<section className="department-grid">
+  {departments.map((department, index) => {
+    const Icon = department.icon;
+
+    const card = (
+      <article className="department-card">
+        <div className="department-card-top">
+          <div className="department-icon">
+            <Icon size={21} />
+          </div>
+
+          <span className="department-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+
+        <h3>{department.name}</h3>
+        <p>{department.description}</p>
+
+        <div className="department-status">
+          <span className="pending-dot" />
+          {department.status}
+        </div>
+
+        <div className="department-card-footer">
+          <span>
+            {department.name === "Website Management"
+              ? "Open department workspace"
+              : "Department workspace"}
+          </span>
+          <ArrowUpRight size={16} />
+        </div>
+      </article>
+    );
+
+    if (department.name === "Website Management") {
+      return (
+        <Link
+          href="/dashboard/website"
+          className="department-link"
+          key={department.name}
+        >
+          {card}
+        </Link>
+      );
+    }
+
+    return card;
+  })}
+</section>
+          
             {departments.map((department, index) => {
               const Icon = department.icon;
 
