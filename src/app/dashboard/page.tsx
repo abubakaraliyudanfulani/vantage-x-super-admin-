@@ -303,19 +303,29 @@ export default function DashboardPage() {
       </article>
     );
 
-    if (department.name === "Website Management") {
-      return (
-        <Link
-          href="/dashboard/website"
-          className="department-link"
-          key={department.name}
-        >
-          {card}
-        </Link>
-      );
-    }
+  
+const departmentRoutes: Record<string, string> = {
+  "Website Management": "/dashboard/website",
+  "Investor Portal": "/dashboard/investors",
+};
 
-    return card;
+const route = departmentRoutes[department.name];
+
+if (route) {
+  return (
+    <Link
+      href={route}
+      className="department-link"
+      key={department.name}
+    >
+      {card}
+    </Link>
+  );
+}
+
+return card;
+
+  
   })}
 </section>
           
