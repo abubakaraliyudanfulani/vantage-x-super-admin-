@@ -997,6 +997,19 @@ export default function DashboardPage() {
             flex-direction: column;
           }
         }
+
+        .department-link {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.department-link:focus-visible {
+  outline: 2px solid #c5a36a;
+  outline-offset: 4px;
+  border-radius: 9px;
+}
       `}</style>
     </main>
   );
