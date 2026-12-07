@@ -308,6 +308,7 @@ const departmentRoutes: Record<string, string> = {
   "Website Management": "/dashboard/website",
   "Investor Portal": "/dashboard/investors",
   "Client Portal": "/dashboard/clients",
+  "Partnership Portal": "/dashboard/partnerships",
 };
 
 const route = departmentRoutes[department.name];
