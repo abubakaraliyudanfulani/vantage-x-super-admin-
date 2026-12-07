@@ -1050,6 +1050,31 @@ return card;
   outline-offset: 4px;
   border-radius: 9px;
 }
+.dashboard-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 18px 5%;
+  padding: 11px 18px;
+  border: 1px solid #c5a36a;
+  border-radius: 7px;
+  background: #091725;
+  color: #f7f5ef;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dashboard-back-button:hover {
+  background: #c5a36a;
+  color: #091725;
+}
+
+.dashboard-back-button:focus-visible {
+  outline: 3px solid #c5a36a;
+  outline-offset: 3px;
+}
       `}</style>
     </main>
   );
