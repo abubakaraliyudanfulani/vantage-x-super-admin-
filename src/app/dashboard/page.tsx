@@ -303,14 +303,15 @@ export default function DashboardPage() {
       </article>
     );
 
-  
-const departmentRoutes: Record<string, string> = {
+
+  const departmentRoutes: Record<string, string> = {
   "Website Management": "/dashboard/website",
   "Investor Portal": "/dashboard/investors",
   "Client Portal": "/dashboard/clients",
   "Partnership Portal": "/dashboard/partnerships",
   "VANTAGE X Community": "/dashboard/community",
   "Financial Management": "/dashboard/finance",
+  "User Administration": "/dashboard/users",
 };
 
 const route = departmentRoutes[department.name];
