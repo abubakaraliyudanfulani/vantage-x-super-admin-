@@ -304,7 +304,7 @@ export default function DashboardPage() {
     );
 
 
-  const departmentRoutes: Record<string, string> = {
+const departmentRoutes: Record<string, string> = {
   "Website Management": "/dashboard/website",
   "Investor Portal": "/dashboard/investors",
   "Client Portal": "/dashboard/clients",
@@ -312,6 +312,7 @@ export default function DashboardPage() {
   "VANTAGE X Community": "/dashboard/community",
   "Financial Management": "/dashboard/finance",
   "User Administration": "/dashboard/users",
+  "Security & Protection": "/dashboard/security",
 };
 
 const route = departmentRoutes[department.name];
