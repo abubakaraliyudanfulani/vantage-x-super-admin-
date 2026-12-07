@@ -316,6 +316,11 @@ export default function DashboardPage() {
   "Documents & Records": "/dashboard/documents",
   "Analytics & Intelligence": "/dashboard/analytics",
     "Notifications & Communication": "/dashboard/communications",
+    "AI Intelligence": "/dashboard/intelligence",
+"Automation & Workflow": "/dashboard/automation",
+"Global Activity Monitoring": "/dashboard/activity",
+"Business Intelligence": "/dashboard/business-intelligence",
+"System Configuration": "/dashboard/configuration",
 };
 
 const route = departmentRoutes[department.name];
