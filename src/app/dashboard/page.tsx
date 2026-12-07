@@ -126,6 +126,8 @@ const overviewItems = [
   { label: "Website Visitors", description: "Visitor analytics not connected", icon: Globe2 },
   { label: "Recorded Transactions", description: "Awaiting verified connection", icon: CircleDollarSign },
 ];
+import { useRouter } from "next/navigation";
+
 export default function DashboardPage() {
   return (
     <main className="dashboard">
