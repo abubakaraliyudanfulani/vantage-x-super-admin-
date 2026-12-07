@@ -132,6 +132,19 @@ export default function DashboardPage() {
     const router = useRouter();
   return (
     <main className="dashboard">
+      <button
+  type="button"
+  onClick={() => {
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/dashboard");
+    }
+  }}
+  className="dashboard-back-button"
+>
+  ← Back to Previous Section
+</button>
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-mark">VX</div>
