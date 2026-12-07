@@ -1,0 +1,44 @@
+
+name: VANTAGE X Quality Checks
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-checks:
+    name: Application Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Retrieve repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          
+      - name: Install dependencies
+  run: npm install
+
+      - name: Check TypeScript
+        run: npm run typecheck
+
+      - name: Check code quality
+        run: npm run lint
+
+      - name: Build production application
+        run: npm run build
+        
