@@ -174,3 +174,52 @@
   }
     }
     
+/* VANTAGE X DASHBOARD NAVIGATION */
+
+.dashboard-navigation {
+  width: 100%;
+  min-height: 62px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  background: #091725;
+  border-bottom: 1px solid #c5a36a;
+}
+
+.dashboard-navigation a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f7f5ef;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.dashboard-navigation a:hover {
+  color: #c5a36a;
+}
+
+.dashboard-navigation-back {
+  border: 1px solid #c5a36a;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.dashboard-navigation-home {
+  padding: 10px;
+}
+
+@media (max-width: 480px) {
+  .dashboard-navigation {
+    padding: 12px 14px;
+  }
+
+  .dashboard-navigation a {
+    font-size: 11px;
+  }
+}
