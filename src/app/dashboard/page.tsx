@@ -314,6 +314,7 @@ export default function DashboardPage() {
   "User Administration": "/dashboard/users",
   "Security & Protection": "/dashboard/security",
   "Documents & Records": "/dashboard/documents",
+  "Analytics & Intelligence": "/dashboard/analytics",
 };
 
 const route = departmentRoutes[department.name];
