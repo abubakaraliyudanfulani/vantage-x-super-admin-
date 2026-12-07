@@ -1,0 +1,176 @@
+
+/* =========================================
+   VANTAGE X RESPONSIVE WORKSPACE SYSTEM
+   Mobile, Tablet and Desktop
+========================================= */
+
+.workspace-page {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.workspace-container {
+  width: min(100% - 48px, 1440px);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.workspace-grid,
+.workspace-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+.workspace-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-card h3,
+.workspace-card p,
+.workspace-description {
+  overflow-wrap: anywhere;
+}
+
+.workspace-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.workspace-section-heading {
+  min-width: 0;
+}
+
+.workspace-hero {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.workspace-policy-item {
+  min-width: 0;
+}
+
+.workspace-policy-item p {
+  overflow-wrap: anywhere;
+}
+
+.workspace-notice {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Tablet screens */
+
+@media (max-width: 1024px) {
+  .workspace-container {
+    width: min(100% - 36px, 100%);
+  }
+
+  .workspace-grid,
+  .workspace-grid-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .workspace-hero {
+    padding: 32px;
+  }
+}
+
+/* Mobile screens */
+
+@media (max-width: 640px) {
+  .workspace-container {
+    width: calc(100% - 28px);
+  }
+
+  .workspace-grid,
+  .workspace-grid-compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .workspace-hero {
+    padding: 24px 18px;
+  }
+
+  .workspace-hero h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .workspace-description {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .workspace-section {
+    margin-top: 30px;
+  }
+
+  .workspace-card {
+    padding: 20px;
+  }
+
+  .workspace-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workspace-policy-item {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .workspace-notice {
+    padding: 20px;
+  }
+
+  .workspace-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .workspace-back {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 380px) {
+  .workspace-container {
+    width: calc(100% - 20px);
+  }
+
+  .workspace-hero {
+    padding: 20px 15px;
+  }
+
+  .workspace-card {
+    padding: 17px;
+  }
+
+  .workspace-hero h1 {
+    font-size: 1.75rem;
+  }
+    }
+    
