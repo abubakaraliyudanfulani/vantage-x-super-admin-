@@ -619,17 +619,104 @@ export default function DashboardPage() {
           color: #e4c58e;
         }
 
-        .welcome-panel {
-          min-height: 255px;
-          background: #0c2031;
-          border-radius: 12px;
-          padding: 38px 42px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          overflow: hidden;
-          color: #fff;
-        }
+        
+.welcome-panel {
+  position: relative;
+  min-height: 285px;
+  padding: 46px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  color: #fff;
+  border: 1px solid rgba(197, 163, 106, 0.35);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(197, 163, 106, 0.16), transparent 30%),
+    linear-gradient(125deg, #091725 0%, #142d42 65%, #203c50 100%);
+  box-shadow: 0 18px 40px rgba(9, 23, 37, 0.13);
+}
+
+.welcome-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid rgba(197, 163, 106, 0.4);
+  border-radius: 30px;
+  background: rgba(197, 163, 106, 0.09);
+  color: #dfc18b;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.welcome-panel h2 {
+  margin: 18px 0 14px;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.22;
+  font-weight: 400;
+}
+
+.welcome-panel p {
+  max-width: 680px;
+  color: #c4d0d8;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.welcome-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 24px;
+  margin-top: 25px;
+  color: #dfc18b;
+  font-size: 10px;
+}
+
+.welcome-emblem {
+  width: 210px;
+  height: 210px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(197, 163, 106, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: 0 0 0 14px rgba(197, 163, 106, 0.035);
+}
+
+.emblem-ring {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c5a36a;
+  border-radius: 50%;
+  color: #c5a36a;
+  background: rgba(9, 23, 37, 0.35);
+}
+
+.emblem-ring span {
+  font-family: Georgia, serif;
+  font-size: 52px;
+}
+
+.emblem-ring small {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
 
         .welcome-copy {
           max-width: 690px;
