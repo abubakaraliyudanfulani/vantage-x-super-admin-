@@ -334,28 +334,32 @@ export default function DashboardPage() {
                         <Icon size={21} />
                       </div>
 
-                      <span className="department-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
+                      
+<div className="department-card-top">
+  <div className="department-icon">
+    <Icon size={21} />
+  </div>
+</div>
 
-                    <h3>{department.name}</h3>
+<h3>{department.name}</h3>
 
-                    <p>{department.description}</p>
+<p>{department.description}</p>
 
-                    <div className="department-status">
-                      <span className="pending-dot" />
-                      Integration pending
-                    </div>
+<div className="department-status">
+  <span className="pending-dot" />
+  Integration pending
+</div>
 
-                    <div className="department-card-footer">
-                      <span>Open department workspace</span>
-                      <ArrowUpRight size={16} />
-                    </div>
-                  </article>
-                </Link>
-              );
-            })}
+<div className="department-card-footer">
+  <span>Open department workspace</span>
+  <ArrowUpRight size={16} />
+</div>
+</article>
+</Link>
+);
+})}
+                  
+                        
           </section>
 
           <section className="bottom-grid">
