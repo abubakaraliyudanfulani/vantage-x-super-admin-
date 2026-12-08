@@ -549,15 +549,20 @@ export default function DashboardPage() {
           flex: 1;
         }
 
-        .topbar {
-          min-height: 84px;
-          padding: 18px 4.2%;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          background: #fff;
-          border-bottom: 1px solid #e9e5dc;
-        }
+        
+.topbar {
+  min-height: 88px;
+  padding: 18px 4.2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid #e8e1d4;
+  box-shadow: 0 5px 20px rgba(9,23,37,.025);
+  position: relative;
+  z-index: 2;
+}
+
 
         .topbar h1 {
           font-family: Georgia, serif;
