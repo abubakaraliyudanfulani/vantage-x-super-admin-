@@ -204,24 +204,6 @@ const pageRoutes: Record<string, string> = {
     "/dashboard/website/analytics",
 };
 
-  
-  const pageRoutes: Record<string, string> = {
-    "Company Information":
-      "/dashboard/website/company-information",
-
-    "Services Management":
-      "/dashboard/website/services",
-
-    "Projects Management":
-      "/dashboard/website/projects",
-
-    "Properties Management":
-      "/dashboard/website/properties",
-
-    "Media & Banners":
-      "/dashboard/website/media",
-  };
-
   const route = pageRoutes[area.title];
 
   if (route) {
