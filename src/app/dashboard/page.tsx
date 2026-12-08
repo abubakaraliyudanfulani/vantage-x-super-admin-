@@ -898,11 +898,14 @@ export default function DashboardPage() {
           font-size: 9px;
         }
 
-        .department-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 15px;
-        }
+        
+.department-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
 
         .department-link {
           display: block;
