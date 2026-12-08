@@ -173,10 +173,31 @@ export default function WebsiteManagementPage() {
     );
 
     if (
-  area.title === "Company Information" ||
-  area.title === "Services Management" ||
-  area.title === "Projects Management"
+  [
+    "Company Information",
+    "Services Management",
+    "Projects Management",
+    "Properties Management",
+  ].includes(area.title)
 ) {
+  return (
+    <Link
+      href={
+        area.title === "Company Information"
+          ? "/dashboard/website/company-information"
+          : area.title === "Services Management"
+            ? "/dashboard/website/services"
+            : area.title === "Projects Management"
+              ? "/dashboard/website/projects"
+              : "/dashboard/website/properties"
+      }
+      className="management-card management-card-link"
+      key={area.title}
+    >
+      {cardContent}
+    </Link>
+  );
+    }
       return (
         <Link
           href={
