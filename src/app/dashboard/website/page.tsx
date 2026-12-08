@@ -148,6 +148,8 @@ export default function WebsiteManagementPage() {
         <div className="management-grid">
           {managementAreas.map((area) => {
             const Icon = area.icon;
+      const isCompanyInformation =
+  area.title === "Company Information";
 
             return (
               <article className="management-card" key={area.title}>
