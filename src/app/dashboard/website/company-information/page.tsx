@@ -285,7 +285,15 @@ export default function CompanyInformationPage() {
       <section className="company-bottom">
         <div>
           <CheckCircle2 size={19} />
-          <span>Information currently held in this page's temporary draft.</span>
+          import {
+  ArrowLeft,
+  Building2,
+  Eye,
+  ShieldCheck,
+  FileText,
+  Image as ImageIcon,
+  CheckCircle2,
+} from "lucide-react";
         </div>
         <button
           type="button"
