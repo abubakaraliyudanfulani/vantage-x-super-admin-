@@ -922,15 +922,18 @@ export default function DashboardPage() {
           text-decoration: none;
         }
 
-        .department-card {
-          height: 100%;
-          min-height: 205px;
-          padding: 19px;
-          background: #fff;
-          border: 1px solid #ebe6dc;
-          border-radius: 9px;
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+        
+.department-card {
+  height: 100%;
+  min-height: 205px;
+  padding: 21px;
+  background: linear-gradient(145deg, #ffffff 0%, #fbfaf7 100%);
+  border: 1px solid #e9e2d6;
+  border-radius: 13px;
+  box-shadow: 0 5px 18px rgba(9,23,37,.035);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
 
         .department-link:hover .department-card {
           transform: translateY(-4px);
