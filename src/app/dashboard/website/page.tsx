@@ -492,6 +492,16 @@ export default function WebsiteManagementPage() {
             flex-direction: column;
           }
         }
+        .management-card-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.management-card-link:focus-visible {
+  outline: 3px solid #c5a36a;
+  outline-offset: 4px;
+}
       `}</style>
     </main>
   );
