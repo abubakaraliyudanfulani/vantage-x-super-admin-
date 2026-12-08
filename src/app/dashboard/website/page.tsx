@@ -385,6 +385,17 @@ export default function WebsiteManagementPage() {
           box-shadow: 0 12px 28px #0917250d;
         }
 
+        .management-card-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.management-card-link:focus-visible {
+  outline: 3px solid #c5a36a;
+  outline-offset: 4px;
+}
+
         .card-top {
           display: flex;
           justify-content: space-between;
