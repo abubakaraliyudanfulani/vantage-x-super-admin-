@@ -191,6 +191,74 @@ export default function WebsiteManagementPage() {
               ? "/dashboard/website/projects"
               : "/dashboard/website/properties"
       }
+      
+{managementAreas.map((area) => {
+  const Icon = area.icon;
+
+  const cardContent = (
+    <>
+      <div className="card-top">
+        <div className="area-icon">
+          <Icon size={22} />
+        </div>
+
+        <ArrowUpRight
+          size={17}
+          className="card-arrow"
+        />
+      </div>
+
+      <h3>{area.title}</h3>
+      <p>{area.description}</p>
+
+      <div className="card-bottom">
+        <span className="pending-dot" />
+        <span>{area.status}</span>
+      </div>
+    </>
+  );
+
+  const pageRoutes: Record<string, string> = {
+    "Company Information":
+      "/dashboard/website/company-information",
+
+    "Services Management":
+      "/dashboard/website/services",
+
+    "Projects Management":
+      "/dashboard/website/projects",
+
+    "Properties Management":
+      "/dashboard/website/properties",
+
+    "Media & Banners":
+      "/dashboard/website/media",
+  };
+
+  const route = pageRoutes[area.title];
+
+  if (route) {
+    return (
+      <Link
+        href={route}
+        className="management-card management-card-link"
+        key={area.title}
+      >
+        {cardContent}
+      </Link>
+    );
+  }
+
+  return (
+    <article
+      className="management-card"
+      key={area.title}
+    >
+      {cardContent}
+    </article>
+  );
+})}
+      
       className="management-card management-card-link"
       key={area.title}
     >
