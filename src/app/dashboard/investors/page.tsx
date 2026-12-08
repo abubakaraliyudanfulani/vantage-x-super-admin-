@@ -21,48 +21,56 @@ const investorAreas = [
     description:
       "Review prospective investor applications, application progress and administrative decisions.",
     icon: FileText,
+    href: "/dashboard/investors/applications",
   },
   {
     title: "Investor Directory",
     description:
       "Oversee registered investor accounts and their verified membership information.",
     icon: Users,
+    href: "/dashboard/investors/directory",
   },
   {
     title: "Investment Opportunities",
     description:
       "Organise investment opportunities presented through the Investor Portal.",
     icon: BriefcaseBusiness,
+    href: "/dashboard/investors/opportunities",
   },
   {
     title: "Investment Projects",
     description:
       "Monitor investment-related projects and their administrative information.",
     icon: Building2,
+    href: "/dashboard/investors/projects",
   },
   {
     title: "Investment Records",
     description:
       "Provide a controlled workspace for reviewing verified investment records.",
     icon: Wallet,
+    href: "/dashboard/investors/records",
   },
   {
     title: "Investor Performance",
     description:
       "Prepare analytical reporting for verified investor and project information.",
     icon: ChartNoAxesCombined,
+    href: "/dashboard/investors/performance",
   },
   {
     title: "Investor Communications",
     description:
       "Organise official announcements, investor notices and communication records.",
     icon: MessagesSquare,
+    href: "/dashboard/investors/communications",
   },
   {
     title: "Investor Documents",
     description:
       "Oversee approved investor documents and relevant administrative records.",
     icon: ClipboardCheck,
+    href: "/dashboard/investors/documents",
   },
 ];
 
@@ -133,8 +141,8 @@ export default function InvestorManagementPage() {
               <h2>Management departments</h2>
 
               <p>
-                The principal areas of investor administration
-                planned for the Super Administration Centre.
+                Select a department to open its dedicated
+                administrative workspace.
               </p>
             </div>
           </div>
@@ -144,30 +152,34 @@ export default function InvestorManagementPage() {
               const Icon = area.icon;
 
               return (
-                <article
-                  className="management-card"
+                <Link
+                  href={area.href}
+                  className="management-card-link"
                   key={area.title}
+                  aria-label={`Open ${area.title}`}
                 >
-                  <div className="card-top">
-                    <div className="area-icon">
-                      <Icon size={22} />
+                  <article className="management-card">
+                    <div className="card-top">
+                      <div className="area-icon">
+                        <Icon size={22} />
+                      </div>
+
+                      <ArrowUpRight
+                        size={17}
+                        className="card-arrow"
+                      />
                     </div>
 
-                    <ArrowUpRight
-                      size={17}
-                      className="card-arrow"
-                    />
-                  </div>
+                    <h3>{area.title}</h3>
 
-                  <h3>{area.title}</h3>
+                    <p>{area.description}</p>
 
-                  <p>{area.description}</p>
-
-                  <div className="card-bottom">
-                    <span className="pending-dot" />
-                    <span>Integration pending</span>
-                  </div>
-                </article>
+                    <div className="card-bottom">
+                      <span className="pending-dot" />
+                      <span>Integration pending</span>
+                    </div>
+                  </article>
+                </Link>
               );
             })}
           </div>
@@ -216,7 +228,9 @@ export default function InvestorManagementPage() {
 
           <div className="workspace-empty-footer">
             <Clock3 size={16} />
-            <span>Live investor information has not yet been connected.</span>
+            <span>
+              Live investor information has not yet been connected.
+            </span>
           </div>
         </section>
 
