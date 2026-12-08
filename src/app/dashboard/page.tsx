@@ -975,12 +975,16 @@ export default function DashboardPage() {
 }
 
 
-        .pending-dot {
-          width: 7px;
-          height: 7px;
-          background: #c5a36a;
-          border-radius: 50%;
-        }
+        
+.pending-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #c5a36a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(197,163,106,.14);
+}
+
 
         .department-card-footer {
           display: flex;
