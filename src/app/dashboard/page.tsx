@@ -313,9 +313,7 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <span className="department-count">
-              16 DIVISIONS
-            </span>
+            <span className="department-count">ADMINISTRATION WORKSPACES</span>
           </section>
 
           <section className="department-grid">
