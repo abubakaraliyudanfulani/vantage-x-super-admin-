@@ -273,18 +273,15 @@ export default function CompanyInformationPage() {
         </div>
       </section>
 
+      
       <section className="company-bottom">
         <div>
           <CheckCircle2 size={19} />
-          import {
-  ArrowLeft,
-  Building2,
-  Eye,
-  ShieldCheck,
-  FileText,
-  Image as ImageIcon,
-  CheckCircle2,
+          <span>
+            Information currently held in this page&apos;s temporary draft.
+          </span>
         </div>
+        
         <button
           type="button"
           onClick={() => setShowPreview(true)}
