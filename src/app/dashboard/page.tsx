@@ -937,20 +937,27 @@ export default function DashboardPage() {
           justify-content: space-between;
         }
 
-        .department-card h3 {
-          font-family: Georgia, serif;
-          font-size: 16px;
-          font-weight: 500;
-          margin: 17px 0 8px;
-          color: #102438;
-        }
+        
+.department-card h3 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 20px 0 10px;
+  color: #102438;
+  letter-spacing: .1px;
+}
 
-        .department-card p {
-          color: #77818a;
-          font-size: 10px;
-          line-height: 1.7;
-          min-height: 36px;
-        }
+
+        
+.department-card p {
+  color: #687785;
+  font-size: 12px;
+  line-height: 1.8;
+  min-height: 44px;
+  margin: 0;
+}
+
 
         .department-status {
           display: flex;
