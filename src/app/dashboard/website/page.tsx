@@ -182,7 +182,9 @@ export default function WebsiteManagementPage() {
           href={
   area.title === "Company Information"
     ? "/dashboard/website/company-information"
-    : "/dashboard/website/services"
+    : area.title === "Services Management"
+      ? "/dashboard/website/services"
+      : "/dashboard/website/projects"
           }
           className="management-card management-card-link"
           key={area.title}
