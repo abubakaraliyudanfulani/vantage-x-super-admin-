@@ -419,16 +419,23 @@ export default function DashboardPage() {
           font-family: Arial, sans-serif;
         }
 
-        .sidebar {
-          width: 255px;
-          min-width: 255px;
-          min-height: 100vh;
-          background: #091725;
-          color: #fff;
-          padding: 28px 20px;
-          display: flex;
-          flex-direction: column;
-        }
+        
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+  position: relative;
+  background:
+    radial-gradient(circle at top left, rgba(197,163,106,.12), transparent 35%),
+    linear-gradient(180deg, #0d2031 0%, #091725 55%, #07131f 100%);
+  color: #fff;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(197,163,106,.16);
+  box-shadow: 8px 0 30px rgba(9,23,37,.06);
+}
+
 
         .brand {
           display: flex;
