@@ -24,7 +24,15 @@ export async function updateSupabaseSession(request: NextRequest) {
           return request.cookies.getAll();
         },
 
-        setAll(cookiesToSet) {
+        setAll(
+          cookiesToSet: {
+            name: string;
+            value: string;
+            options?: Parameters<
+              typeof response.cookies.set
+            >[2];
+          }[]
+        ) {
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
@@ -42,7 +50,7 @@ export async function updateSupabaseSession(request: NextRequest) {
   );
 
   // Refresh and validate the authentication session.
-  // Authorization checks will be implemented separately.
+  // Authorization checks remain separate.
   await supabase.auth.getUser();
 
   return response;
