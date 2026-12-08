@@ -312,4 +312,4 @@ export default function InvestorDirectoryPage() {
       </div>
     </main>
   );
-                  }
+}
