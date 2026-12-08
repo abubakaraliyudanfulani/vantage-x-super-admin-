@@ -178,7 +178,11 @@ export default function WebsiteManagementPage() {
 ) {
       return (
         <Link
-          href="/dashboard/website/company-information"
+          href={
+  area.title === "Company Information"
+    ? "/dashboard/website/company-information"
+    : "/dashboard/website/services"
+          }
           className="management-card management-card-link"
           key={area.title}
         >
