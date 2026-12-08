@@ -174,45 +174,36 @@ export default function WebsiteManagementPage() {
     </>
   );
 
-  const pageRoutes: Record<string, string> = {
-    "Company Information":
-      "/dashboard/website/company-information",
-    "Services Management":
-      "/dashboard/website/services",
-    "Projects Management":
-      "/dashboard/website/projects",
-    "Properties Management":
-      "/dashboard/website/properties",
-    "Media & Banners":
-      "/dashboard/website/media",
-    "News & Announcements":
-      "/dashboard/website/news",
-  };
-
-  const route = pageRoutes[area.title];
-
-  if (route) {
-    return (
-      <Link
-        href={route}
-        className="management-card management-card-link"
-        key={area.title}
-      >
-        {cardContent}
-      </Link>
-    );
-  }
-
-  return (
-    <article
-      className="management-card"
-      key={area.title}
-    >
-      {cardContent}
-    </article>
-  );
-})}
   
+const pageRoutes: Record<string, string> = {
+  "Company Information":
+    "/dashboard/website/company-information",
+
+  "Services Management":
+    "/dashboard/website/services",
+
+  "Projects Management":
+    "/dashboard/website/projects",
+
+  "Properties Management":
+    "/dashboard/website/properties",
+
+  "Media & Banners":
+    "/dashboard/website/media",
+
+  "News & Announcements":
+    "/dashboard/website/news",
+
+  "SEO Management":
+    "/dashboard/website/seo",
+
+  "Navigation & Footer":
+    "/dashboard/website/navigation",
+
+  "Website Analytics":
+    "/dashboard/website/analytics",
+};
+
   
   const pageRoutes: Record<string, string> = {
     "Company Information":
