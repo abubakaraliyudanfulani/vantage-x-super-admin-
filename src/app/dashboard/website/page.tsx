@@ -147,51 +147,7 @@ export default function WebsiteManagementPage() {
 
         
 <div className="management-grid">
-  {managementAreas.map((area) => {
-    const Icon = area.icon;
 
-    const cardContent = (
-      <>
-        <div className="card-top">
-          <div className="area-icon">
-            <Icon size={22} />
-          </div>
-          <ArrowUpRight
-            size={17}
-            className="card-arrow"
-          />
-        </div>
-
-        <h3>{area.title}</h3>
-        <p>{area.description}</p>
-
-        <div className="card-bottom">
-          <span className="pending-dot" />
-          <span>{area.status}</span>
-        </div>
-      </>
-    );
-
-    if (
-  [
-    "Company Information",
-    "Services Management",
-    "Projects Management",
-    "Properties Management",
-  ].includes(area.title)
-) {
-  return (
-    <Link
-      href={
-        area.title === "Company Information"
-          ? "/dashboard/website/company-information"
-          : area.title === "Services Management"
-            ? "/dashboard/website/services"
-            : area.title === "Projects Management"
-              ? "/dashboard/website/projects"
-              : "/dashboard/website/properties"
-      }
-      
 {managementAreas.map((area) => {
   const Icon = area.icon;
 
@@ -218,6 +174,46 @@ export default function WebsiteManagementPage() {
     </>
   );
 
+  const pageRoutes: Record<string, string> = {
+    "Company Information":
+      "/dashboard/website/company-information",
+    "Services Management":
+      "/dashboard/website/services",
+    "Projects Management":
+      "/dashboard/website/projects",
+    "Properties Management":
+      "/dashboard/website/properties",
+    "Media & Banners":
+      "/dashboard/website/media",
+    "News & Announcements":
+      "/dashboard/website/news",
+  };
+
+  const route = pageRoutes[area.title];
+
+  if (route) {
+    return (
+      <Link
+        href={route}
+        className="management-card management-card-link"
+        key={area.title}
+      >
+        {cardContent}
+      </Link>
+    );
+  }
+
+  return (
+    <article
+      className="management-card"
+      key={area.title}
+    >
+      {cardContent}
+    </article>
+  );
+})}
+  
+  
   const pageRoutes: Record<string, string> = {
     "Company Information":
       "/dashboard/website/company-information",
