@@ -593,17 +593,21 @@ export default function DashboardPage() {
           display: inline-block;
         }
 
-        .admin-avatar {
-          width: 38px;
-          height: 38px;
-          border-radius: 50%;
-          background: #091725;
-          color: #e3c48c;
-          display: grid;
-          place-items: center;
-          font-size: 10px;
-          font-weight: bold;
-        }
+        
+.admin-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #142d42, #091725);
+  color: #e4c58e;
+  border: 1px solid rgba(197,163,106,.55);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(9,23,37,.12);
+}
+
 
         .content {
           max-width: 1500px;
