@@ -1,7 +1,11 @@
+
 "use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
+  ArrowLeft,
   ArrowUpRight,
   BarChart3,
   Bell,
@@ -25,127 +29,130 @@ import {
 const departments = [
   {
     name: "Website Management",
-    description: "Manage website content, projects, services and enquiries.",
+    description: "Manage corporate website content, projects, services and enquiries.",
     icon: Globe2,
-    status: "Integration pending",
+    route: "/dashboard/website",
   },
   {
     name: "Investor Portal",
     description: "Oversee investor accounts, applications and opportunities.",
     icon: Wallet,
-    status: "Integration pending",
+    route: "/dashboard/investors",
   },
   {
     name: "Client Portal",
     description: "Manage client relationships, requests and support.",
     icon: Users,
-    status: "Integration pending",
+    route: "/dashboard/clients",
   },
   {
     name: "Partnership Portal",
     description: "Review partnership applications, proposals and agreements.",
     icon: Handshake,
-    status: "Integration pending",
+    route: "/dashboard/partnerships",
   },
   {
     name: "VANTAGE X Community",
     description: "Monitor members, publications, engagement and moderation.",
     icon: Video,
-    status: "Integration pending",
+    route: "/dashboard/community",
   },
   {
     name: "Financial Management",
-    description: "Monitor transactions, invoices and financial reports.",
+    description: "Monitor approved financial records, invoices and reports.",
     icon: CircleDollarSign,
-    status: "Integration pending",
+    route: "/dashboard/finance",
   },
   {
     name: "User Administration",
     description: "Manage authorized accounts and administrator permissions.",
     icon: UserRoundCheck,
-    status: "Integration pending",
+    route: "/dashboard/users",
   },
   {
     name: "Security & Protection",
     description: "Review access controls, security events and audit records.",
     icon: ShieldCheck,
-    status: "Integration pending",
+    route: "/dashboard/security",
   },
   {
     name: "Documents & Records",
-    description: "Organize corporate records, contracts and portal documents.",
+    description: "Organize corporate records, contracts and documents.",
     icon: FileText,
-    status: "Integration pending",
+    route: "/dashboard/documents",
   },
   {
     name: "Analytics & Intelligence",
     description: "Access verified business performance and reports.",
     icon: BarChart3,
-    status: "Integration pending",
+    route: "/dashboard/analytics",
   },
   {
     name: "Notifications & Communication",
     description: "Coordinate alerts, announcements and messages.",
     icon: Bell,
-    status: "Integration pending",
+    route: "/dashboard/communications",
   },
   {
     name: "AI Intelligence",
-    description: "Develop AI-assisted analysis, reporting and executive support.",
+    description: "Develop AI-assisted analysis and executive support.",
     icon: Zap,
-    status: "Integration pending",
+    route: "/dashboard/intelligence",
   },
   {
     name: "Automation & Workflow",
     description: "Coordinate approved workflows, reminders and tasks.",
     icon: Workflow,
-    status: "Integration pending",
+    route: "/dashboard/automation",
   },
   {
     name: "Global Activity Monitoring",
     description: "Monitor activity across connected platforms.",
     icon: Activity,
-    status: "Integration pending",
+    route: "/dashboard/activity",
   },
   {
     name: "Business Intelligence",
     description: "Bring together verified operational information.",
     icon: BarChart3,
-    status: "Integration pending",
+    route: "/dashboard/business-intelligence",
   },
   {
     name: "System Configuration",
     description: "Control approved platform settings and configuration.",
     icon: Building2,
-    status: "Integration pending",
+    route: "/dashboard/configuration",
   },
 ];
 
 const overviewItems = [
-  { label: "Registered Users", description: "Awaiting verified connection", icon: Users },
-  { label: "Pending Applications", description: "Awaiting verified connection", icon: FileText },
-  { label: "Website Visitors", description: "Visitor analytics not connected", icon: Globe2 },
-  { label: "Recorded Transactions", description: "Awaiting verified connection", icon: CircleDollarSign },
+  {
+    label: "Registered Users",
+    description: "Awaiting verified connection",
+    icon: Users,
+  },
+  {
+    label: "Pending Applications",
+    description: "Awaiting verified connection",
+    icon: FileText,
+  },
+  {
+    label: "Website Visitors",
+    description: "Visitor analytics not connected",
+    icon: Globe2,
+  },
+  {
+    label: "Recorded Transactions",
+    description: "Awaiting verified connection",
+    icon: CircleDollarSign,
+  },
 ];
-import { useRouter } from "next/navigation";
 
 export default function DashboardPage() {
-    const router = useRouter();
+  const router = useRouter();
+
   return (
     <main className="dashboard">
-      <button
-  type="button"
-  onClick={() => {
-    if (window.history.length > 1) {
-      router.back();
-    } else {
-      router.push("/dashboard");
-    }
-  }}
-  className="dashboard-back-button"
->
-  ← Back to Previous Section
-</button>
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-mark">VX</div>
@@ -157,17 +164,19 @@ export default function DashboardPage() {
 
         <div className="sidebar-label">COMMAND CENTRE</div>
 
-        <div className="nav-item active">
+        <Link href="/dashboard" className="nav-item active">
           <LayoutDashboard size={18} />
           <span>Executive Dashboard</span>
-        </div>
+        </Link>
 
         <div className="sidebar-bottom">
           <div className="security-note">
             <ShieldCheck size={19} />
             <div>
               <strong>Protected Environment</strong>
-              <span>Administrator access verified at entry</span>
+              <span>
+                Administrator access is verified at entry.
+              </span>
             </div>
           </div>
 
@@ -195,9 +204,26 @@ export default function DashboardPage() {
         </header>
 
         <div className="content">
+          <button
+            type="button"
+            className="dashboard-back-button"
+            onClick={() => {
+              if (window.history.length > 1) {
+                router.back();
+              } else {
+                router.push("/");
+              }
+            }}
+          >
+            <ArrowLeft size={16} />
+            Back to Previous Section
+          </button>
+
           <section className="welcome-panel">
             <div className="welcome-copy">
-              <span className="welcome-tag">CENTRAL OPERATIONS</span>
+              <span className="welcome-tag">
+                CENTRAL OPERATIONS
+              </span>
 
               <h2>
                 One command centre.
@@ -206,9 +232,10 @@ export default function DashboardPage() {
               </h2>
 
               <p>
-                Coordinate corporate operations, oversee connected platforms,
-                monitor business performance and make informed executive
-                decisions from one protected administration environment.
+                Coordinate corporate operations, oversee connected
+                platforms, monitor business performance and support
+                informed executive decisions from one protected
+                administration environment.
               </p>
 
               <div className="welcome-meta">
@@ -230,14 +257,14 @@ export default function DashboardPage() {
               </div>
             </div>
           </section>
-
+          
           <section className="section-heading">
             <div>
               <span className="eyebrow">BUSINESS OVERVIEW</span>
               <h2>Executive performance indicators</h2>
               <p>
-                Verified figures will appear as approved data connections
-                become available.
+                Verified figures will appear as approved data
+                connections become available.
               </p>
             </div>
 
@@ -252,7 +279,10 @@ export default function DashboardPage() {
               const Icon = item.icon;
 
               return (
-                <article className="overview-card" key={item.label}>
+                <article
+                  className="overview-card"
+                  key={item.label}
+                >
                   <div className="overview-top">
                     <span>{item.label}</span>
                     <div className="overview-icon">
@@ -270,124 +300,60 @@ export default function DashboardPage() {
               );
             })}
           </section>
-          
+
           <section className="section-heading department-heading">
             <div>
-              <span className="eyebrow">ENTERPRISE ADMINISTRATION</span>
+              <span className="eyebrow">
+                ENTERPRISE ADMINISTRATION
+              </span>
               <h2>Department command directory</h2>
               <p>
-                The sixteen administrative divisions planned for unified
-                VANTAGE X operations.
+                Sixteen administrative divisions designed for
+                unified VANTAGE X operations.
               </p>
             </div>
 
-            <span className="department-count">16 DIVISIONS</span>
+            <span className="department-count">
+              16 DIVISIONS
+            </span>
           </section>
 
-          
-<section className="department-grid">
-  {departments.map((department, index) => {
-    const Icon = department.icon;
-
-    const card = (
-      <article className="department-card">
-        <div className="department-card-top">
-          <div className="department-icon">
-            <Icon size={21} />
-          </div>
-
-          <span className="department-number">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        </div>
-
-        <h3>{department.name}</h3>
-        <p>{department.description}</p>
-
-        <div className="department-status">
-          <span className="pending-dot" />
-          {department.status}
-        </div>
-
-        <div className="department-card-footer">
-          <span>
-            {departmentRoutes[department.name]
-  ? "Open department workspace"
-  : "Department workspace"}
-          </span>
-          <ArrowUpRight size={16} />
-        </div>
-      </article>
-    );
-
-
-  const departmentRoutes: Record<string, string> = {
-  "Website Management": "/dashboard/website",
-  "Investor Portal": "/dashboard/investors",
-  "Client Portal": "/dashboard/clients",
-  "Partnership Portal": "/dashboard/partnerships",
-  "VANTAGE X Community": "/dashboard/community",
-  "Financial Management": "/dashboard/finance",
-  "User Administration": "/dashboard/users",
-  "Security & Protection": "/dashboard/security",
-  "Documents & Records": "/dashboard/documents",
-  "Analytics & Intelligence": "/dashboard/analytics",
-    "Notifications & Communication": "/dashboard/communications",
-    "AI Intelligence": "/dashboard/intelligence",
-"Automation & Workflow": "/dashboard/automation",
-"Global Activity Monitoring": "/dashboard/activity",
-"Business Intelligence": "/dashboard/business-intelligence",
-"System Configuration": "/dashboard/configuration",
-};
-
-const route = departmentRoutes[department.name];
-
-if (route) {
-  return (
-    <Link
-      href={route}
-      className="department-link"
-      key={department.name}
-    >
-      {card}
-    </Link>
-  );
-}
-
-return card;
-
-  
-  })}
-</section>
-          
+          <section className="department-grid">
             {departments.map((department, index) => {
               const Icon = department.icon;
 
               return (
-                <article className="department-card" key={department.name}>
-                  <div className="department-card-top">
-                    <div className="department-icon">
-                      <Icon size={21} />
+                <Link
+                  href={department.route}
+                  className="department-link"
+                  key={department.name}
+                >
+                  <article className="department-card">
+                    <div className="department-card-top">
+                      <div className="department-icon">
+                        <Icon size={21} />
+                      </div>
+
+                      <span className="department-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                     </div>
 
-                    <span className="department-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
+                    <h3>{department.name}</h3>
 
-                  <h3>{department.name}</h3>
-                  <p>{department.description}</p>
+                    <p>{department.description}</p>
 
-                  <div className="department-status">
-                    <span className="pending-dot" />
-                    {department.status}
-                  </div>
+                    <div className="department-status">
+                      <span className="pending-dot" />
+                      Integration pending
+                    </div>
 
-                  <div className="department-card-footer">
-                    <span>Department workspace</span>
-                    <ArrowUpRight size={16} />
-                  </div>
-                </article>
+                    <div className="department-card-footer">
+                      <span>Open department workspace</span>
+                      <ArrowUpRight size={16} />
+                    </div>
+                  </article>
+                </Link>
               );
             })}
           </section>
@@ -401,10 +367,10 @@ return card;
               <div>
                 <h3>Platform protection principles</h3>
                 <p>
-                  Existing VANTAGE X databases and portals remain separate
-                  from this application until an authorized, verified
-                  integration is established. No existing records are
-                  modified by this dashboard.
+                  Existing VANTAGE X databases and portals remain
+                  separate from this application until an authorized,
+                  verified integration is established. This dashboard
+                  does not independently modify existing records.
                 </p>
               </div>
             </article>
@@ -426,12 +392,19 @@ return card;
           </section>
 
           <footer className="dashboard-footer">
-            <span>© {new Date().getFullYear()} VANTAGE X GROUP LTD</span>
-            <span>Building Value. Creating Opportunities.</span>
-            <span>SUPER ADMINISTRATION CENTRE</span>
+            <span>
+              © {new Date().getFullYear()} VANTAGE X GROUP LTD
+            </span>
+            <span>
+              Building Value. Creating Opportunities.
+            </span>
+            <span>
+              SUPER ADMINISTRATION CENTRE
+            </span>
           </footer>
         </div>
       </section>
+
       
       <style jsx>{`
         .dashboard {
@@ -508,14 +481,11 @@ return card;
           gap: 12px;
           padding: 13px 12px;
           border-radius: 7px;
-          color: #c5ced6;
-          font-size: 13px;
-        }
-
-        .nav-item.active {
-          background: #172d40;
           color: #e4c58e;
+          background: #172d40;
           border-left: 3px solid #c5a36a;
+          font-size: 13px;
+          text-decoration: none;
         }
 
         .sidebar-bottom {
@@ -622,7 +592,27 @@ return card;
         .content {
           max-width: 1500px;
           margin: auto;
-          padding: 30px 4.2% 24px;
+          padding: 24px 4.2%;
+        }
+
+        .dashboard-back-button {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 10px 14px;
+          margin-bottom: 20px;
+          border: 1px solid #c5a36a;
+          border-radius: 6px;
+          background: #fff;
+          color: #091725;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .dashboard-back-button:hover {
+          background: #091725;
+          color: #e4c58e;
         }
 
         .welcome-panel {
@@ -635,13 +625,10 @@ return card;
           justify-content: space-between;
           overflow: hidden;
           color: #fff;
-          position: relative;
         }
 
         .welcome-copy {
           max-width: 690px;
-          position: relative;
-          z-index: 1;
         }
 
         .welcome-tag {
@@ -760,67 +747,73 @@ return card;
 
         .overview-card {
           background: #fff;
-          border: 1px solid #ebe7de;
+          border: 1px solid #ebe6dc;
           border-radius: 9px;
-          padding: 17px;
-          min-width: 0;
+          padding: 18px;
         }
 
         .overview-top {
           display: flex;
-          justify-content: space-between;
           align-items: center;
-          color: #69737b;
-          font-size: 11px;
+          justify-content: space-between;
           gap: 8px;
+          font-size: 11px;
+          color: #66717a;
         }
 
-        .overview-icon {
-          width: 34px;
-          height: 34px;
+        .overview-icon,
+        .department-icon,
+        .panel-icon {
+          width: 40px;
+          height: 40px;
           display: grid;
           place-items: center;
-          border-radius: 8px;
           background: #f5f0e6;
-          color: #a78349;
+          color: #a17c43;
+          border-radius: 8px;
         }
 
         .overview-value {
           font-family: Georgia, serif;
-          font-size: 31px;
-          color: #16283a;
-          margin: 12px 0 5px;
+          font-size: 30px;
+          margin: 15px 0;
+          color: #091725;
         }
 
         .overview-description {
           display: flex;
           align-items: center;
-          gap: 5px;
-          color: #92999d;
+          gap: 6px;
+          color: #92918a;
           font-size: 9px;
-        }
-
-        .department-heading {
-          margin-top: 39px;
         }
 
         .department-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 13px;
+          gap: 15px;
+        }
+
+        .department-link {
+          display: block;
+          min-width: 0;
+          color: inherit;
+          text-decoration: none;
         }
 
         .department-card {
+          height: 100%;
+          min-height: 205px;
+          padding: 19px;
           background: #fff;
-          border: 1px solid #ebe7de;
+          border: 1px solid #ebe6dc;
           border-radius: 9px;
-          padding: 17px;
-          min-width: 0;
-          transition: transform .2s, border-color .2s;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .department-card:hover {
-          transform: translateY(-3px);
+        .department-link:hover .department-card {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 28px #09172512;
           border-color: #c5a36a;
         }
 
@@ -830,114 +823,100 @@ return card;
           justify-content: space-between;
         }
 
-        .department-icon {
-          width: 38px;
-          height: 38px;
-          border-radius: 8px;
-          background: #f4efe5;
-          color: #a78349;
-          display: grid;
-          place-items: center;
-        }
-
         .department-number {
           font-family: Georgia, serif;
-          color: #c6b99f;
-          font-size: 15px;
+          color: #c5a36a;
+          font-size: 19px;
         }
 
         .department-card h3 {
-          font-size: 13px;
-          margin: 16px 0 7px;
-          color: #172b3c;
+          font-family: Georgia, serif;
+          font-size: 16px;
+          font-weight: 500;
+          margin: 17px 0 8px;
+          color: #102438;
         }
 
         .department-card p {
+          color: #77818a;
           font-size: 10px;
           line-height: 1.7;
-          color: #7e888e;
-          min-height: 51px;
-          margin: 0;
+          min-height: 36px;
         }
 
         .department-status {
           display: flex;
           align-items: center;
           gap: 7px;
-          color: #8a795a;
+          color: #8b806d;
           font-size: 9px;
-          margin-top: 15px;
+          margin-top: 13px;
         }
 
         .pending-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
+          width: 7px;
+          height: 7px;
           background: #c5a36a;
+          border-radius: 50%;
         }
 
         .department-card-footer {
-          border-top: 1px solid #f0ede6;
-          margin-top: 14px;
-          padding-top: 11px;
           display: flex;
           justify-content: space-between;
           align-items: center;
-          color: #9b8a6c;
+          margin-top: 16px;
+          padding-top: 12px;
+          border-top: 1px solid #eeeae2;
+          color: #9a7946;
           font-size: 9px;
         }
 
         .bottom-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 14px;
-          margin-top: 27px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 15px;
+          margin-top: 30px;
         }
 
         .information-panel {
           display: flex;
-          gap: 13px;
+          align-items: flex-start;
+          gap: 15px;
           background: #fff;
-          border: 1px solid #ebe7de;
-          padding: 19px;
+          border: 1px solid #ebe6dc;
           border-radius: 9px;
-        }
-
-        .panel-icon {
-          color: #a78349;
+          padding: 22px;
         }
 
         .information-panel h3 {
-          font-size: 12px;
-          margin: 0 0 7px;
+          font-family: Georgia, serif;
+          font-size: 15px;
+          font-weight: 500;
+          margin: 2px 0 8px;
         }
 
         .information-panel p {
-          color: #7b858c;
           font-size: 10px;
           line-height: 1.8;
+          color: #78818a;
           margin: 0;
         }
 
         .dashboard-footer {
           display: flex;
           justify-content: space-between;
-          gap: 10px;
+          gap: 12px;
           flex-wrap: wrap;
-          color: #96958e;
+          margin-top: 35px;
+          padding: 20px 0 8px;
+          border-top: 1px solid #e5dfd3;
+          color: #89877f;
           font-size: 9px;
-          border-top: 1px solid #e6e1d7;
-          margin-top: 28px;
-          padding-top: 18px;
-          letter-spacing: .5px;
         }
 
         @media (max-width: 1100px) {
+          .overview-grid,
           .department-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-          }
-
-          .overview-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
 
@@ -956,7 +935,7 @@ return card;
           }
 
           .topbar h1 {
-            font-size: 20px;
+            font-size: 19px;
           }
 
           .admin-status {
@@ -964,25 +943,15 @@ return card;
           }
 
           .content {
-            padding: 19px 4% 20px;
+            padding: 18px 5%;
           }
 
           .welcome-panel {
-            padding: 27px 23px;
-            min-height: 0;
+            padding: 28px 22px;
           }
 
           .welcome-emblem {
             display: none;
-          }
-
-          .welcome-panel h2 {
-            font-size: 27px;
-          }
-
-          .welcome-meta {
-            gap: 11px;
-            flex-direction: column;
           }
 
           .section-heading {
@@ -990,92 +959,34 @@ return card;
             flex-direction: column;
           }
 
-          .department-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 9px;
-          }
-
-          .department-card {
-            padding: 13px;
-          }
-
-          .department-card h3 {
-            font-size: 12px;
-          }
-
-          .department-card p {
-            min-height: 70px;
-          }
-
           .bottom-grid {
             grid-template-columns: 1fr;
           }
         }
 
-        @media (max-width: 390px) {
-          .overview-grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-          }
-
-          .overview-card {
-            padding: 12px;
-          }
-
-          .overview-top {
-            font-size: 10px;
-          }
-
+        @media (max-width: 480px) {
+          .overview-grid,
           .department-grid {
             grid-template-columns: 1fr;
           }
 
-          .department-card p {
-            min-height: 0;
+          .welcome-panel h2 {
+            font-size: 27px;
+          }
+
+          .welcome-meta {
+            flex-direction: column;
+            gap: 10px;
+          }
+
+          .department-card {
+            min-height: 190px;
           }
 
           .dashboard-footer {
             flex-direction: column;
           }
         }
-
-        .department-link {
-  display: block;
-  min-width: 0;
-  color: inherit;
-  text-decoration: none;
-}
-
-.department-link:focus-visible {
-  outline: 2px solid #c5a36a;
-  outline-offset: 4px;
-  border-radius: 9px;
-}
-.dashboard-back-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 18px 5%;
-  padding: 11px 18px;
-  border: 1px solid #c5a36a;
-  border-radius: 7px;
-  background: #091725;
-  color: #f7f5ef;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.dashboard-back-button:hover {
-  background: #c5a36a;
-  color: #091725;
-}
-
-.dashboard-back-button:focus-visible {
-  outline: 3px solid #c5a36a;
-  outline-offset: 3px;
-}
       `}</style>
     </main>
   );
