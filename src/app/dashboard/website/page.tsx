@@ -145,35 +145,53 @@ export default function WebsiteManagementPage() {
           <span className="area-count">11 MANAGEMENT AREAS</span>
         </div>
 
-        <div className="management-grid">
-          {managementAreas.map((area) => {
-            const Icon = area.icon;
-      const isCompanyInformation =
-  area.title === "Company Information";
+        
+<div className="management-grid">
+  {managementAreas.map((area) => {
+    const Icon = area.icon;
 
-            return (
-              <article className="management-card" key={area.title}>
-                <div className="card-top">
-                  <div className="area-icon">
-                    <Icon size={22} />
-                  </div>
-                  <ArrowUpRight
-                    size={17}
-                    className="card-arrow"
-                  />
-                </div>
-
-                <h3>{area.title}</h3>
-                <p>{area.description}</p>
-
-                <div className="card-bottom">
-                  <span className="pending-dot" />
-                  <span>{area.status}</span>
-                </div>
-              </article>
-            );
-          })}
+    const cardContent = (
+      <>
+        <div className="card-top">
+          <div className="area-icon">
+            <Icon size={22} />
+          </div>
+          <ArrowUpRight
+            size={17}
+            className="card-arrow"
+          />
         </div>
+
+        <h3>{area.title}</h3>
+        <p>{area.description}</p>
+
+        <div className="card-bottom">
+          <span className="pending-dot" />
+          <span>{area.status}</span>
+        </div>
+      </>
+    );
+
+    if (area.title === "Company Information") {
+      return (
+        <Link
+          href="/dashboard/website/company-information"
+          className="management-card management-card-link"
+          key={area.title}
+        >
+          {cardContent}
+        </Link>
+      );
+    }
+
+    return (
+      <article className="management-card" key={area.title}>
+        {cardContent}
+      </article>
+    );
+  })}
+</div>
+        
       </section>
 
       <section className="operations-footer">
