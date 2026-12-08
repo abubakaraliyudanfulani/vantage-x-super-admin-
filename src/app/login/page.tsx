@@ -71,11 +71,23 @@ export default function SuperAdminLoginPage() {
 
       router.replace("/dashboard");
       router.refresh();
-    } catch {
-      setError(
-        "We could not complete your login. Please check your connection and try again."
-      );
-    } finally {
+    } catch (error) {
+  console.error("VANTAGE X login diagnostic:", error);
+
+  if (
+    error instanceof Error &&
+    error.message.includes("environment variables")
+  ) {
+    setError(
+      "Supabase connection settings are missing from this deployment. Please contact the administrator."
+    );
+  } else {
+    setError(
+      "The login request failed. Please try again. If the problem continues, the administrator must check the deployment logs."
+    );
+  }
+    }
+  finally {
       setLoading(false);
     }
   }
