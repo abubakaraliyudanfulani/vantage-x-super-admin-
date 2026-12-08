@@ -125,3 +125,177 @@ export default function CompanyInformationPage() {
         </section>
       )}
       
+      <section className="company-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">CORPORATE IDENTITY</p>
+            <h2>Official Company Details</h2>
+            <p>Update the information displayed in your corporate profile.</p>
+          </div>
+          <Building2 size={25} />
+        </div>
+
+        <div className="form-grid">
+          <label>
+            Registered Business Name
+            <input
+              value={company.name}
+              onChange={(e) => updateField("name", e.target.value)}
+              placeholder="Company name"
+            />
+          </label>
+
+          <label>
+            Business Division
+            <input
+              value={company.division}
+              onChange={(e) => updateField("division", e.target.value)}
+              placeholder="Business division"
+            />
+          </label>
+
+          <label className="full-width">
+            Corporate Tagline
+            <input
+              value={company.tagline}
+              onChange={(e) => updateField("tagline", e.target.value)}
+              placeholder="Company tagline"
+            />
+          </label>
+
+          <label>
+            Founder / Chief Executive Officer
+            <input
+              value={company.founder}
+              onChange={(e) => updateField("founder", e.target.value)}
+              placeholder="Founder name"
+            />
+          </label>
+
+          <label>
+            Headquarters / Location
+            <input
+              value={company.location}
+              onChange={(e) => updateField("location", e.target.value)}
+              placeholder="Company location"
+            />
+          </label>
+
+          <label>
+            Official Email Address
+            <input
+              type="email"
+              value={company.email}
+              onChange={(e) => updateField("email", e.target.value)}
+              placeholder="Company email"
+            />
+          </label>
+
+          <label>
+            Official Telephone
+            <input
+              value={company.phone}
+              onChange={(e) => updateField("phone", e.target.value)}
+              placeholder="Telephone number"
+            />
+          </label>
+
+          <label className="full-width">
+            Corporate Website
+            <input
+              value={company.website}
+              onChange={(e) => updateField("website", e.target.value)}
+              placeholder="Website URL"
+            />
+          </label>
+
+          <label className="full-width">
+            Company Overview
+            <textarea
+              rows={6}
+              value={company.overview}
+              onChange={(e) => updateField("overview", e.target.value)}
+              placeholder="Describe the company..."
+            />
+          </label>
+
+          <label className="full-width">
+            Mission Statement
+            <textarea
+              rows={4}
+              value={company.mission}
+              onChange={(e) => updateField("mission", e.target.value)}
+            />
+          </label>
+
+          <label className="full-width">
+            Vision Statement
+            <textarea
+              rows={4}
+              value={company.vision}
+              onChange={(e) => updateField("vision", e.target.value)}
+            />
+          </label>
+
+          <label className="full-width">
+            Core Corporate Values
+            <textarea
+              rows={3}
+              value={company.values}
+              onChange={(e) => updateField("values", e.target.value)}
+            />
+          </label>
+        </div>
+      </section>
+
+      <section className="company-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">CORPORATE MEDIA</p>
+            <h2>Company Assets</h2>
+            <p>Prepare the visual identity and official documents area.</p>
+          </div>
+          <ImageIcon size={25} />
+        </div>
+
+        <div className="asset-grid">
+          <div className="asset-card">
+            <Building2 size={25} />
+            <h3>Company Logo</h3>
+            <p>Logo management will be connected after storage is verified.</p>
+            <span>Storage integration pending</span>
+          </div>
+
+          <div className="asset-card">
+            <ImageIcon size={25} />
+            <h3>CEO Portrait</h3>
+            <p>Prepare the official founder photograph for the website.</p>
+            <span>Storage integration pending</span>
+          </div>
+
+          <div className="asset-card">
+            <FileText size={25} />
+            <h3>Company Profile</h3>
+            <p>Prepare the official corporate profile document.</p>
+            <span>Document integration pending</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="company-bottom">
+        <div>
+          <CheckCircle2 size={19} />
+          <span>Information currently held in this page's temporary draft.</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowPreview(true)}
+          className="primary-action"
+        >
+          <Eye size={17} />
+          Review Company Profile
+        </button>
+      </section>
+    </main>
+  );
+}
