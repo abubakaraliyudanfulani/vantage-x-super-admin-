@@ -749,40 +749,54 @@ export default function DashboardPage() {
           gap: 14px;
         }
 
-        .overview-card {
-          background: #fff;
-          border: 1px solid #ebe6dc;
-          border-radius: 9px;
-          padding: 18px;
-        }
+      
+.overview-card {
+  position: relative;
+  min-width: 0;
+  padding: 23px;
+  background: linear-gradient(145deg, #ffffff, #fcfbf8);
+  border: 1px solid #e8e3d9;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(9, 23, 37, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-        .overview-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 8px;
-          font-size: 11px;
-          color: #66717a;
-        }
+.overview-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(9, 23, 37, 0.08);
+}
 
-        .overview-icon,
-        .department-icon,
-        .panel-icon {
-          width: 40px;
-          height: 40px;
-          display: grid;
-          place-items: center;
-          background: #f5f0e6;
-          color: #a17c43;
-          border-radius: 8px;
-        }
+.overview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #596875;
+  font-size: 12px;
+  font-weight: 600;
+}
 
-        .overview-value {
-          font-family: Georgia, serif;
-          font-size: 30px;
-          margin: 15px 0;
-          color: #091725;
-        }
+.overview-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #eadfc9;
+  border-radius: 12px;
+  background: #faf5e9;
+  color: #a17c43;
+}
+
+.overview-value {
+  margin: 19px 0 13px;
+  color: #091725;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+}
+
 
         .overview-description {
           display: flex;
