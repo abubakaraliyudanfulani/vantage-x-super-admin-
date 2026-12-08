@@ -934,12 +934,13 @@ export default function DashboardPage() {
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
+        
+.department-link:hover .department-card {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(9,23,37,.10);
+  border-color: #c5a36a;
+}
 
-        .department-link:hover .department-card {
-          transform: translateY(-4px);
-          box-shadow: 0 12px 28px #09172512;
-          border-color: #c5a36a;
-        }
 
         .department-card-top {
           display: flex;
