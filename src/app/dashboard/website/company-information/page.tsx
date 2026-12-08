@@ -293,7 +293,6 @@ export default function CompanyInformationPage() {
   FileText,
   Image as ImageIcon,
   CheckCircle2,
-} from "lucide-react";
         </div>
         <button
           type="button"
