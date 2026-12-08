@@ -327,12 +327,7 @@ export default function DashboardPage() {
                   key={department.name}
                 >
                   <article className="department-card">
-                    <div className="department-card-top">
-                      <div className="department-icon">
-                        <Icon size={21} />
-                      </div>
-
-                      
+                   
 <div className="department-card-top">
   <div className="department-icon">
     <Icon size={21} />
@@ -352,11 +347,7 @@ export default function DashboardPage() {
   <span>Open department workspace</span>
   <ArrowUpRight size={16} />
 </div>
-</article>
-</Link>
-);
-})}
-                  
+                    
                         
           </section>
 
