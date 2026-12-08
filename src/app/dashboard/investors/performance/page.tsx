@@ -334,4 +334,4 @@ export default function InvestorPerformancePage() {
       </div>
     </main>
   );
-                  }
+}
