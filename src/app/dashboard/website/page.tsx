@@ -172,7 +172,10 @@ export default function WebsiteManagementPage() {
       </>
     );
 
-    if (area.title === "Company Information") {
+    if (
+  area.title === "Company Information" ||
+  area.title === "Services Management"
+) {
       return (
         <Link
           href="/dashboard/website/company-information"
