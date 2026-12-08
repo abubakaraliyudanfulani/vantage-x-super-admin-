@@ -946,12 +946,6 @@ export default function DashboardPage() {
           justify-content: space-between;
         }
 
-        .department-number {
-          font-family: Georgia, serif;
-          color: #c5a36a;
-          font-size: 19px;
-        }
-
         .department-card h3 {
           font-family: Georgia, serif;
           font-size: 16px;
