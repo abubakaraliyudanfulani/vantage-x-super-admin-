@@ -174,7 +174,8 @@ export default function WebsiteManagementPage() {
 
     if (
   area.title === "Company Information" ||
-  area.title === "Services Management"
+  area.title === "Services Management" ||
+  area.title === "Projects Management"
 ) {
       return (
         <Link
