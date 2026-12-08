@@ -959,14 +959,21 @@ export default function DashboardPage() {
 }
 
 
-        .department-status {
-          display: flex;
-          align-items: center;
-          gap: 7px;
-          color: #8b806d;
-          font-size: 9px;
-          margin-top: 13px;
-        }
+        
+.department-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8b754e;
+  background: #f7f2e8;
+  border: 1px solid #eee3cf;
+  border-radius: 30px;
+  padding: 7px 11px;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 17px;
+}
+
 
         .pending-dot {
           width: 7px;
