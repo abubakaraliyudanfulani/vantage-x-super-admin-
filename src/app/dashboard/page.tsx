@@ -924,6 +924,8 @@ export default function DashboardPage() {
   border-radius: 13px;
   box-shadow: 0 5px 18px rgba(9,23,37,.035);
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  display: flex;
+flex-direction: column;
 }
 
         
