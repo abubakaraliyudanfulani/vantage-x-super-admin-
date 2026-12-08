@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -6,18 +5,10 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Building2,
-  Save,
   Eye,
-  Globe,
-  Mail,
-  Phone,
-  MapPin,
-  BriefcaseBusiness,
-  Target,
   ShieldCheck,
   FileText,
   Image as ImageIcon,
-  Plus,
   CheckCircle2,
 } from "lucide-react";
 
