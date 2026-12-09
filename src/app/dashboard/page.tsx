@@ -912,12 +912,15 @@ export default function DashboardPage() {
 
 
 
-        .department-link {
-          display: block;
-          min-width: 0;
-          color: inherit;
-          text-decoration: none;
-        }
+        
+.department-link {
+  display: block;
+  min-width: 0;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
 
         
 
