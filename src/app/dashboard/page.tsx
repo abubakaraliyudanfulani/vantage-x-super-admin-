@@ -967,6 +967,24 @@ export default function DashboardPage() {
         }
 
         
+.department-card-top .department-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #e4c58e;
+  background: linear-gradient(145deg, #17334a, #091725);
+  border: 1px solid rgba(197,163,106,.45);
+  box-shadow: 0 7px 17px rgba(9,23,37,.13);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.department-link:hover .department-icon {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(9,23,37,.20);
+}
+
 .department-card h3 {
   font-family: Georgia, serif;
   font-size: 18px;
