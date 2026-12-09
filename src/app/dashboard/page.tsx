@@ -821,15 +821,23 @@ export default function DashboardPage() {
           line-height: 1.6;
         }
 
-        .live-label,
-        .department-count {
-          font-size: 9px;
-          color: #7b7466;
-          border: 1px solid #e2dccf;
-          border-radius: 30px;
-          padding: 8px 11px;
-          white-space: nowrap;
-        }
+        
+.live-label,
+.department-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #92713e;
+  background: #f8f3e9;
+  border: 1px solid #e8d9bd;
+  border-radius: 30px;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+
 
         .live-label {
           display: flex;
