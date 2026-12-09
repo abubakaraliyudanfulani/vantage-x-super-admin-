@@ -1,4 +1,6 @@
+
 "use client";
+
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -23,70 +25,93 @@ const managementAreas = [
   {
     icon: Building2,
     title: "Company Information",
-    description: "Manage the corporate identity, company overview, leadership information and official business details.",
+    description:
+      "Manage the corporate identity, company overview, leadership information and official business details.",
     status: "Integration pending",
   },
   {
     icon: BriefcaseBusiness,
     title: "Services Management",
-    description: "Organise the services, business offerings and professional solutions presented on the website.",
+    description:
+      "Organise the services, business offerings and professional solutions presented on the website.",
     status: "Integration pending",
   },
   {
     icon: FolderKanban,
     title: "Projects Management",
-    description: "Manage project descriptions, development updates, images and publication status.",
+    description:
+      "Manage project descriptions, development updates, images and publication status.",
     status: "Integration pending",
   },
   {
     icon: House,
     title: "Properties Management",
-    description: "Organise property listings, property information, availability and related enquiries.",
+    description:
+      "Organise property listings, property information, availability and related enquiries.",
     status: "Integration pending",
   },
   {
     icon: Image,
     title: "Media & Banners",
-    description: "Manage website images, promotional banners, visual assets and media collections.",
+    description:
+      "Manage website images, promotional banners, visual assets and media collections.",
     status: "Integration pending",
   },
   {
     icon: Newspaper,
     title: "News & Announcements",
-    description: "Prepare corporate announcements, publications, news updates and official statements.",
+    description:
+      "Prepare corporate announcements, publications, news updates and official statements.",
     status: "Integration pending",
   },
   {
     icon: MessageSquare,
     title: "Enquiries & Contacts",
-    description: "Review website enquiries, contact submissions and incoming business requests.",
+    description:
+      "Review website enquiries, contact submissions and incoming business requests.",
     status: "Integration pending",
   },
   {
     icon: Search,
     title: "SEO Management",
-    description: "Manage search visibility, page descriptions, metadata and website indexing settings.",
+    description:
+      "Manage search visibility, page descriptions, metadata and website indexing settings.",
     status: "Integration pending",
   },
   {
     icon: Navigation,
     title: "Navigation & Footer",
-    description: "Manage website menus, navigation links, footer information and important website destinations.",
+    description:
+      "Manage website menus, navigation links, footer information and important website destinations.",
     status: "Integration pending",
   },
   {
     icon: ChartNoAxesCombined,
     title: "Website Analytics",
-    description: "Monitor visitor statistics, traffic sources, page engagement and website performance when tracking is connected.",
+    description:
+      "Monitor visitor statistics, traffic sources, page engagement and website performance when tracking is connected.",
     status: "Integration pending",
   },
   {
     icon: Settings,
     title: "Website Configuration",
-    description: "Manage approved website preferences, operational settings and publishing configurations.",
+    description:
+      "Manage approved website preferences, operational settings and publishing configurations.",
     status: "Integration pending",
   },
 ];
+
+const pageRoutes: Record<string, string> = {
+  "Company Information": "/dashboard/website/company-information",
+  "Services Management": "/dashboard/website/services",
+  "Projects Management": "/dashboard/website/projects",
+  "Properties Management": "/dashboard/website/properties",
+  "Media & Banners": "/dashboard/website/media",
+  "News & Announcements": "/dashboard/website/news",
+  "SEO Management": "/dashboard/website/seo",
+  "Navigation & Footer": "/dashboard/website/navigation",
+  "Website Analytics": "/dashboard/website/analytics",
+};
 
 export default function WebsiteManagementPage() {
   return (
@@ -122,6 +147,7 @@ export default function WebsiteManagementPage() {
         <div className="notice-icon">
           <ShieldCheck size={23} />
         </div>
+
         <div>
           <h3>Controlled Website Administration</h3>
           <p>
@@ -142,130 +168,67 @@ export default function WebsiteManagementPage() {
               The management areas planned for the corporate website.
             </p>
           </div>
+
           <span className="area-count">11 MANAGEMENT AREAS</span>
         </div>
 
-        
-<div className="management-grid">
+        <div className="management-grid">
+          {managementAreas.map((area) => {
+            const Icon = area.icon;
+            const route = pageRoutes[area.title];
 
-{managementAreas.map((area) => {
-  const Icon = area.icon;
+            const cardContent = (
+              <>
+                <div className="card-top">
+                  <div className="area-icon">
+                    <Icon size={22} />
+                  </div>
 
-  const cardContent = (
-    <>
-      <div className="card-top">
-        <div className="area-icon">
-          <Icon size={22} />
+                  <ArrowUpRight
+                    size={17}
+                    className="card-arrow"
+                  />
+                </div>
+
+                <h3>{area.title}</h3>
+                <p>{area.description}</p>
+
+                <div className="card-bottom">
+                  <span className="pending-dot" />
+                  <span>{area.status}</span>
+                </div>
+              </>
+            );
+
+            if (route) {
+              return (
+                <Link
+                  href={route}
+                  className="management-card management-card-link"
+                  key={area.title}
+                >
+                  {cardContent}
+                </Link>
+              );
+            }
+
+            return (
+              <article
+                className="management-card"
+                key={area.title}
+              >
+                {cardContent}
+              </article>
+            );
+          })}
         </div>
-
-        <ArrowUpRight
-          size={17}
-          className="card-arrow"
-        />
-      </div>
-
-      <h3>{area.title}</h3>
-      <p>{area.description}</p>
-
-      <div className="card-bottom">
-        <span className="pending-dot" />
-        <span>{area.status}</span>
-      </div>
-    </>
-  );
-
-  
-const pageRoutes: Record<string, string> = {
-  "Company Information":
-    "/dashboard/website/company-information",
-
-  "Services Management":
-    "/dashboard/website/services",
-
-  "Projects Management":
-    "/dashboard/website/projects",
-
-  "Properties Management":
-    "/dashboard/website/properties",
-
-  "Media & Banners":
-    "/dashboard/website/media",
-
-  "News & Announcements":
-    "/dashboard/website/news",
-
-  "SEO Management":
-    "/dashboard/website/seo",
-
-  "Navigation & Footer":
-    "/dashboard/website/navigation",
-
-  "Website Analytics":
-    "/dashboard/website/analytics",
-};
-
-  const route = pageRoutes[area.title];
-
-  if (route) {
-    return (
-      <Link
-        href={route}
-        className="management-card management-card-link"
-        key={area.title}
-      >
-        {cardContent}
-      </Link>
-    );
-  }
-
-  return (
-    <article
-      className="management-card"
-      key={area.title}
-    >
-      {cardContent}
-    </article>
-  );
-})}
-      
-      className="management-card management-card-link"
-      key={area.title}
-    >
-      {cardContent}
-    </Link>
-  );
-    }
-      return (
-        <Link
-          href={
-  area.title === "Company Information"
-    ? "/dashboard/website/company-information"
-    : area.title === "Services Management"
-      ? "/dashboard/website/services"
-      : "/dashboard/website/projects"
-          }
-          className="management-card management-card-link"
-          key={area.title}
-        >
-          {cardContent}
-        </Link>
-      );
-    }
-
-    return (
-      <article className="management-card" key={area.title}>
-        {cardContent}
-      </article>
-    );
-  })}
-</div>
-        
       </section>
 
       <section className="operations-footer">
         <div className="footer-icon">
           <Clock3 size={21} />
         </div>
+
         <div>
           <h3>Integration and Verification</h3>
           <p>
@@ -303,6 +266,10 @@ const pageRoutes: Record<string, string> = {
           font-size: 13px;
           font-weight: 700;
           margin-bottom: 34px;
+        }
+
+        .back-link:hover {
+          color: #c5a36a;
         }
 
         .workspace-label {
@@ -454,15 +421,15 @@ const pageRoutes: Record<string, string> = {
         }
 
         .management-card-link {
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
+          color: inherit;
+          text-decoration: none;
+          cursor: pointer;
+        }
 
-.management-card-link:focus-visible {
-  outline: 3px solid #c5a36a;
-  outline-offset: 4px;
-}
+        .management-card-link:focus-visible {
+          outline: 3px solid #c5a36a;
+          outline-offset: 4px;
+        }
 
         .card-top {
           display: flex;
@@ -571,17 +538,8 @@ const pageRoutes: Record<string, string> = {
             flex-direction: column;
           }
         }
-        .management-card-link {
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.management-card-link:focus-visible {
-  outline: 3px solid #c5a36a;
-  outline-offset: 4px;
-}
       `}</style>
     </main>
-  );
-      }
+  ),
+}
+              
