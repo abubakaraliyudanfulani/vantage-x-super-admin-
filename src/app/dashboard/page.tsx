@@ -306,11 +306,13 @@ export default function DashboardPage() {
               <span className="eyebrow">
                 ENTERPRISE ADMINISTRATION
               </span>
-              <h2>Department command directory</h2>
-              <p>
-                Sixteen administrative divisions designed for
-                unified VANTAGE X operations.
-              </p>
+              
+<h2>Enterprise Administration Centre</h2>
+<p>
+  A unified command environment for managing VANTAGE X
+  platforms, business operations, security and corporate services.
+</p>
+              
             </div>
 
             <span className="department-count">ADMINISTRATION WORKSPACES</span>
