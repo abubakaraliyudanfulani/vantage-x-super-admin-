@@ -117,8 +117,8 @@ export default function SEOManagementPage() {
               </span>
               <h2>SEO management areas</h2>
               <p>
-                Organise the major components of the company's
-                search visibility strategy.
+                Organise the major components of the company&apos;s
+search visibility strategy.
               </p>
             </div>
           </div>
