@@ -917,18 +917,40 @@ export default function DashboardPage() {
         }
 
         
+
 .department-card {
+  position: relative;
   height: 100%;
-  min-height: 205px;
-  padding: 21px;
-  background: linear-gradient(145deg, #ffffff 0%, #fbfaf7 100%);
-  border: 1px solid #e9e2d6;
-  border-radius: 13px;
-  box-shadow: 0 5px 18px rgba(9,23,37,.035);
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  min-height: 235px;
+  padding: 25px;
   display: flex;
-flex-direction: column;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top right, rgba(197,163,106,.10), transparent 38%),
+    linear-gradient(145deg, #ffffff 0%, #f8f6f0 100%);
+  border: 1px solid #e5dccb;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(9,23,37,.055);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
+
+.department-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #091725, #c5a36a);
+}
+
+.department-link:hover .department-card {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(9,23,37,.12);
+  border-color: #c5a36a;
+}
+
 
         
 .department-link:hover .department-card {
