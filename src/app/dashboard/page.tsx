@@ -901,12 +901,15 @@ export default function DashboardPage() {
         }
 
         
+
 .department-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
   align-items: stretch;
+  width: 100%;
 }
+
 
 
         .department-link {
