@@ -1079,7 +1079,8 @@ export default function DashboardPage() {
         }
 
         
-@media(max-width:1100px) {
+
+@media (max-width: 1100px) {
   .overview-grid,
   .department-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1090,37 +1091,73 @@ export default function DashboardPage() {
   }
 }
 
-@media(max-width:760px) {
+@media (max-width: 760px) {
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    padding: 16px 5%;
+  }
+
+  .topbar h1 {
+    font-size: 19px;
+  }
+
+  .admin-status {
+    display: none;
+  }
+
+  .content {
+    padding: 18px 5%;
+  }
+
+  .welcome-panel {
+    padding: 28px 22px;
+  }
+
+  .welcome-emblem {
+    display: none;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .department-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media(max-width:480px) {
+@media (max-width: 480px) {
   .overview-grid,
   .department-grid {
     grid-template-columns: 1fr;
   }
 
+  .welcome-panel h2 {
+    font-size: 27px;
+  }
+
+  .welcome-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .department-card {
     min-height: 190px;
   }
+
+  .dashboard-footer {
+    flex-direction: column;
+  }
 }
-
-
-          .welcome-panel h2 {
-            font-size: 27px;
-          }
-
-          .welcome-meta {
-            flex-direction: column;
-            gap: 10px;
-          }
-
-          .department-card {
-            min-height: 190px;
-          }
 
           .dashboard-footer {
             flex-direction: column;
