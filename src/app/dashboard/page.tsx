@@ -1104,6 +1104,39 @@ flex-direction: column;
             flex-direction: column;
           }
         }
+        
+/* Enterprise Administration heading */
+.department-heading {
+  margin-top: 42px;
+  margin-bottom: 24px;
+  padding: 24px 26px;
+  background: linear-gradient(120deg, #ffffff, #f8f5ee);
+  border: 1px solid #e9e0d0;
+  border-left: 4px solid #c5a36a;
+  border-radius: 12px;
+}
+
+.department-heading .eyebrow {
+  color: #a17d45;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.department-heading h2 {
+  color: #102438;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.department-heading p {
+  color: #71808b;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
       `}</style>
     </main>
   );
