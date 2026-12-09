@@ -350,7 +350,11 @@ export default function DashboardPage() {
   <ArrowUpRight size={16} />
 </div>
                     
-                        
+                         </article>
+                </Link>
+              );
+            })}
+          </section>                 
           </section>
 
           <section className="bottom-grid">
