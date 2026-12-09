@@ -319,7 +319,7 @@ export default function DashboardPage() {
           </section>
 
           <section className="department-grid">
-            {departments.map((department, index) => {
+            {departments.map((department) => {
               const Icon = department.icon;
 
               return (
