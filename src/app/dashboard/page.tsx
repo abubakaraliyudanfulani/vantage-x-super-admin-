@@ -355,8 +355,6 @@ export default function DashboardPage() {
               );
             })}
           </section>                 
-          </section>
-
           <section className="bottom-grid">
             <article className="information-panel">
               <div className="panel-icon">
