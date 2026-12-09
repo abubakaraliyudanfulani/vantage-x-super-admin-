@@ -539,7 +539,7 @@ export default function WebsiteManagementPage() {
           }
         }
       `}</style>
-    </main>
-  ),
+        </main>
+  );
 }
               
