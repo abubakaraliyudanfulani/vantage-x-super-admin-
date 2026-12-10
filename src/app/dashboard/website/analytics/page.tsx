@@ -247,7 +247,7 @@ export default function WebsiteAnalyticsPage() {
             Once an approved analytics provider is connected,
             authorised administrators can review verified
             performance reports, compare time periods and
-            monitor the corporate website's digital reach.
+            monitor the corporate website&apos;s digital reach.
           </p>
         </section>
 
