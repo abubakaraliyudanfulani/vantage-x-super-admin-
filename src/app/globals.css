@@ -1177,3 +1177,186 @@
     flex-direction: column;
   }
 }
+/* =========================================
+   VANTAGE X COMMUNITY MANAGEMENT WORKSPACE
+========================================= */
+
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.management-card {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #e8e3d9;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(9, 23, 37, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.management-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.management-card-link:hover {
+  transform: translateY(-4px);
+  border-color: #c5a36a;
+  box-shadow: 0 13px 28px rgba(9, 23, 37, 0.09);
+}
+
+.area-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #f5efe4;
+  color: #a17d43;
+}
+
+.management-card h3 {
+  margin: 10px 0;
+  color: #102438;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.management-card p {
+  color: #78838c;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #eeeae3;
+  color: #8b795d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pending-dot,
+.workspace-status span {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #c5a36a;
+}
+
+.information-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid #e8e3d9;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.information-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid #eeeae3;
+  border-radius: 11px;
+  background: #fcfbf8;
+  color: #a17d43;
+}
+
+.information-row > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.information-row strong {
+  color: #263446;
+  font-size: 13px;
+}
+
+.information-row p {
+  margin: 7px 0 0;
+  color: #78838c;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.workspace-empty {
+  margin-top: 35px;
+  padding: 35px;
+  border: 1px solid #e5d5b6;
+  border-radius: 16px;
+  background: #fffaf0;
+  text-align: center;
+  color: #a17d43;
+}
+
+.workspace-empty h2 {
+  margin: 15px 0 10px;
+  color: #14283a;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.workspace-empty p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #687580;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.workspace-empty-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #eadfc9;
+  color: #8b795d;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .management-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .management-grid,
+  .information-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .management-card {
+    padding: 21px;
+  }
+
+  .workspace-empty {
+    padding: 25px 18px;
+  }
+
+  .workspace-empty h2 {
+    font-size: 20px;
+  }
+
+  .information-panel {
+    padding: 12px;
+  }
+}
