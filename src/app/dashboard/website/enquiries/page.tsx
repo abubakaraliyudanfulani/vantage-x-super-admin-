@@ -115,7 +115,7 @@ export default function EnquiriesPage() {
               <h2>Where enquiries originate</h2>
               <p>
                 Organise incoming communications across the
-                company's business channels.
+                company&apos;s business channels.
               </p>
             </div>
           </div>
