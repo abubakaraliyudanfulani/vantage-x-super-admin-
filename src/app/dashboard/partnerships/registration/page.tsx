@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import {
+  Handshake,
   ArrowLeft,
   UserPlus,
   Building2,
