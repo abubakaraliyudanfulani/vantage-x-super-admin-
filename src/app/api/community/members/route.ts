@@ -45,7 +45,12 @@ export async function GET() {
       .limit(100);
 
     if (error) {
-      console.error("Community member retrieval failed.");
+    console.error("Community member retrieval failed:", {
+  code: error.code,
+  message: error.message,
+  details: error.details,
+  hint: error.hint,
+});
       return NextResponse.json(
         { error: "Unable to retrieve Community members." },
         { status: 500 }
