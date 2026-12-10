@@ -23,7 +23,7 @@ export async function GET() {
 
     const { data: permitted, error: permissionError } =
       await supabase.rpc("vx_super_admin_has_permission", {
-        p_permission_code: "manage_community",
+        p_permission_code: "administer_community_platform",
       });
 
     if (permissionError || permitted !== true) {
