@@ -2120,3 +2120,37 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+.asset-uploaded-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c5a36a;
+  margin-bottom: 14px;
+}
+
+.asset-uploaded-indicator strong {
+  display: block;
+  color: #091725;
+  font-size: 14px;
+}
+
+.asset-uploaded-indicator p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.asset-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #9a7842;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.asset-view-link:hover {
+  text-decoration: underline;
+}
