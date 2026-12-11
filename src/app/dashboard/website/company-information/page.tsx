@@ -589,7 +589,7 @@ export default function CompanyInformationPage() {
                 <h3>{definition.title}</h3>
                 <p>{definition.description}</p>
 
-                
+              
 {asset && (
   <div className="asset-preview">
     <div className="asset-uploaded-indicator">
@@ -613,31 +613,6 @@ export default function CompanyInformationPage() {
   </div>
 )}
                 
-                    {definition.type !== "company_profile" ? (
-                      <img
-                        src={asset.public_url}
-                        alt={definition.title}
-                        className={
-                          definition.type === "ceo_portrait"
-                            ? "ceo-asset-image"
-                            : "company-logo-image"
-                        }
-                      />
-                    ) : (
-                      <FileText size={35} />
-                    )}
-
-                    <strong>{asset.file_name}</strong>
-
-                    <a
-                      href={asset.public_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View asset <ExternalLink size={13} />
-                    </a>
-                  </div>
-                )}
 
                 {!asset && (
                   <span>
