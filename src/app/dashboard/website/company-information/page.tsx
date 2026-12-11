@@ -338,23 +338,39 @@ async function saveCompanyInformation() {
       </section>
 
       
-      <section className="company-bottom">
-        <div>
-          <CheckCircle2 size={19} />
-          <span>
-            Information currently held in this page&apos;s temporary draft.
-          </span>
-        </div>
-        
-        <button
-          type="button"
-          onClick={() => setShowPreview(true)}
-          className="primary-action"
-        >
-          <Eye size={17} />
-          Review Company Profile
-        </button>
-      </section>
+      
+<section className="company-bottom">
+  <div>
+    <CheckCircle2 size={19} />
+    <span>
+      {isLoading
+        ? "Loading company information..."
+        : saveMessage || "Your company information is ready for review."}
+    </span>
+  </div>
+
+  <div className="hero-actions">
+    <button
+      type="button"
+      onClick={() => setShowPreview(true)}
+      className="primary-action"
+    >
+      <Eye size={17} />
+      Review Company Profile
+    </button>
+
+    <button
+      type="button"
+      onClick={saveCompanyInformation}
+      className="primary-action"
+      disabled={isLoading || isSaving}
+    >
+      <CheckCircle2 size={17} />
+      {isSaving ? "Saving..." : "Save Company Information"}
+    </button>
+  </div>
+</section>
+      
     </main>
   );
 }
