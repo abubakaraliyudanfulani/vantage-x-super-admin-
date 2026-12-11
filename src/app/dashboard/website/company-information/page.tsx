@@ -87,6 +87,7 @@ const [assetMessage, setAssetMessage] = useState("");
     }
   }
 
+    loadCompanyAssets();
   loadCompanyInformation();
 }, []);
 
