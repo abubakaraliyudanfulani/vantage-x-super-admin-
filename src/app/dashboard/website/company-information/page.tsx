@@ -589,8 +589,30 @@ export default function CompanyInformationPage() {
                 <h3>{definition.title}</h3>
                 <p>{definition.description}</p>
 
-                {asset && (
-                  <div className="asset-preview">
+                
+{asset && (
+  <div className="asset-preview">
+    <div className="asset-uploaded-indicator">
+      <CheckCircle2 size={20} />
+      <div>
+        <strong>{definition.title} uploaded</strong>
+        <p>{asset.file_name}</p>
+      </div>
+    </div>
+
+    <a
+      href={asset.public_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="asset-view-link"
+    >
+      <Eye size={15} />
+      View Asset
+      <ExternalLink size={13} />
+    </a>
+  </div>
+)}
+                
                     {definition.type !== "company_profile" ? (
                       <img
                         src={asset.public_url}
