@@ -265,10 +265,26 @@ export default function CommunityAdministrationPage() {
 
                   <p>{area.description}</p>
 
-                  <div className="card-bottom">
-                    <span className="pending-dot" />
-                    <span>Integration pending</span>
-                  </div>
+                  
+{"href" in area ? (
+  <Link
+    href={area.href}
+    className="card-bottom"
+    style={{
+      color: "#c5a36a",
+      textDecoration: "none",
+      fontWeight: 600,
+    }}
+  >
+    <span>Open Member Management →</span>
+  </Link>
+) : (
+  <div className="card-bottom">
+    <span className="pending-dot" />
+    <span>Integration pending</span>
+  </div>
+)}
+                  
                 </article>
               );
             })}
