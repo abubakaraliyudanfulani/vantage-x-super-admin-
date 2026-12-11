@@ -3,6 +3,21 @@ import { NextResponse } from "next/server";
 import { verifySuperAdminAccess } from "@/lib/auth/super-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
+const allowedFields = [
+  "name",
+  "division",
+  "tagline",
+  "founder",
+  "location",
+  "email",
+  "phone",
+  "website",
+  "overview",
+  "mission",
+  "vision",
+  "values",
+] as const;
+
 export async function GET() {
   const access = await verifySuperAdminAccess();
 
@@ -23,13 +38,18 @@ export async function GET() {
       .maybeSingle();
 
     if (error) {
+      console.error("Company information retrieval failed:", error.message);
+
       return NextResponse.json(
         { error: "Unable to retrieve company information." },
         { status: 500 }
       );
     }
 
-    return NextResponse.json({ success: true, company: data });
+    return NextResponse.json({
+      success: true,
+      company: data,
+    });
   } catch {
     return NextResponse.json(
       { error: "An unexpected error occurred." },
@@ -49,38 +69,39 @@ export async function PUT(request: Request) {
   }
 
   try {
-    const body = await request.json();
+    const body: unknown = await request.json();
 
-    const fields = [
-      "name",
-      "division",
-      "tagline",
-      "founder",
-      "location",
-      "email",
-      "phone",
-      "website",
-      "overview",
-      "mission",
-      "vision",
-      "values",
-    ] as const;
+    if (
+      typeof body !== "object" ||
+      body === null ||
+      Array.isArray(body)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid request data." },
+        { status: 400 }
+      );
+    }
 
-    const company: Record<string, string | null> = {};
+    const input = body as Record<string, unknown>;
 
-    for (const field of fields) {
-      const value = body[field];
+    const company: Record<string, string> = {};
 
-      if (value !== undefined) {
-        if (typeof value !== "string") {
-          return NextResponse.json(
-            { error: `Invalid value for ${field}.` },
-            { status: 400 }
-          );
-        }
+    for (const field of allowedFields) {
+      const value = input[field];
 
-        company[field] = value.trim();
+      if (value === undefined) {
+        continue;
       }
+
+      if (value !== null && typeof value !== "string") {
+        return NextResponse.json(
+          { error: `Invalid value for ${field}.` },
+          { status: 400 }
+        );
+      }
+
+      company[field] =
+        typeof value === "string" ? value.trim() : "";
     }
 
     if (!company.name?.trim()) {
@@ -107,7 +128,10 @@ export async function PUT(request: Request) {
       .single();
 
     if (error) {
-      console.error("Company information save failed:", error.message);
+      console.error(
+        "Company information save failed:",
+        error.message
+      );
 
       return NextResponse.json(
         { error: "Unable to save company information." },
