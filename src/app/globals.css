@@ -2087,3 +2087,36 @@
 .asset-upload-button input {
   display: none;
 }
+/* Review company profile button */
+.secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid #c5a36a;
+  border-radius: 10px;
+  background: #091725;
+  color: #c5a36a;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.secondary-action:hover {
+  background: #c5a36a;
+  color: #091725;
+  transform: translateY(-1px);
+}
+
+.secondary-action:active {
+  transform: scale(0.98);
+}
+
+.secondary-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
