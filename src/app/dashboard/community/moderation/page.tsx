@@ -397,4 +397,4 @@ export default function CommunityModerationPage() {
       </div>
     </main>
   );
-      }
+}
