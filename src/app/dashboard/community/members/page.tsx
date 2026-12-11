@@ -1,169 +1,95 @@
+"use client";
 
 import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   Users,
-  UserCheck,
-  UserPlus,
-  UserCog,
-  ShieldCheck,
   Search,
-  Filter,
-  FileText,
-  ClipboardList,
-  History,
-  Clock3,
-  CheckCircle2,
-  LockKeyhole,
-  Mail,
-  Globe,
+  RefreshCw,
+  ShieldCheck,
   Database,
-  UserX,
-  Activity,
-  BadgeCheck,
+  CalendarDays,
+  UserRound,
+  X,
+  AlertCircle,
+  LoaderCircle,
   Eye,
 } from "lucide-react";
 
-const memberCategories = [
-  {
-    title: "Individual Members",
-    description:
-      "Personal community accounts belonging to individuals participating in the VANTAGE X Community.",
-    icon: Users,
-  },
-  {
-    title: "Verified Members",
-    description:
-      "Accounts that have completed the applicable identity or profile verification process.",
-    icon: BadgeCheck,
-  },
-  {
-    title: "Creators",
-    description:
-      "Members participating in content creation and creator-related community activities.",
-    icon: UserCog,
-  },
-  {
-    title: "Business Members",
-    description:
-      "Individuals and authorised representatives participating in business-related community activities.",
-    icon: Globe,
-  },
-  {
-    title: "Moderators",
-    description:
-      "Authorised community personnel responsible for assigned moderation activities.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Restricted Accounts",
-    description:
-      "Accounts subject to authorised restrictions following applicable review procedures.",
-    icon: LockKeyhole,
-  },
-];
-
-const memberStatuses = [
-  {
-    title: "Active",
-    description:
-      "An account permitted to participate according to its assigned permissions.",
-  },
-  {
-    title: "Pending Verification",
-    description:
-      "An account awaiting the required verification process.",
-  },
-  {
-    title: "Under Review",
-    description:
-      "An account undergoing an authorised administrative or safety review.",
-  },
-  {
-    title: "Restricted",
-    description:
-      "An account with specific access or participation limitations.",
-  },
-  {
-    title: "Suspended",
-    description:
-      "An account temporarily prevented from participating under an authorised decision.",
-  },
-  {
-    title: "Deactivated",
-    description:
-      "An account that is no longer active on the platform.",
-  },
-];
-
-const proposedMemberFields = [
-  "Community member ID",
-  "Linked identity ID",
-  "Full name",
-  "Unique username",
-  "Registered email address",
-  "Profile photograph reference",
-  "Account registration date",
-  "Account verification status",
-  "Membership classification",
-  "Assigned community roles",
-  "Account status",
-  "Profile privacy preferences",
-  "Last recorded activity",
-  "Relevant administrative history",
-];
-
-const memberTools = [
-  {
-    title: "Member Search",
-    description:
-      "Locate member records using authorised identifying information.",
-    icon: Search,
-  },
-  {
-    title: "Member Classification",
-    description:
-      "Organise member categories and account classifications.",
-    icon: Filter,
-  },
-  {
-    title: "Verification Review",
-    description:
-      "Structure verification checks and authorised review decisions.",
-    icon: UserCheck,
-  },
-  {
-    title: "Account Administration",
-    description:
-      "Organise proposed account status and profile administration procedures.",
-    icon: UserCog,
-  },
-  {
-    title: "Member History",
-    description:
-      "Maintain a traceable history of authorised administrative actions.",
-    icon: History,
-  },
-  {
-    title: "Member Reporting",
-    description:
-      "Prepare authorised reports about membership records and account classifications.",
-    icon: FileText,
-  },
-];
-
-const memberProtectionRules = [
-  "Only authorised administrators should access confidential member records.",
-  "Member information should only be used for legitimate platform administration.",
-  "Account restrictions should follow documented review and approval procedures.",
-  "Verification information should be protected against unauthorised disclosure.",
-  "Sensitive member information should not be exposed in public reports.",
-  "Administrative actions should have traceable audit records.",
-  "Member identity and account permissions should be handled separately.",
-  "Existing Community authentication and identity records must be preserved.",
-];
+type CommunityMember = {
+  id: string;
+  full_name: string;
+  username: string;
+  bio: string | null;
+  avatar_url: string | null;
+  created_at: string;
+  updated_at: string;
+};
 
 export default function CommunityMembersPage() {
+  const [members, setMembers] = useState<CommunityMember[]>([]);
+  const [search, setSearch] = useState("");
+  const [selectedMember, setSelectedMember] =
+    useState<CommunityMember | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadMembers = useCallback(async () => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/community/members", {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "Unable to load Community members."
+        );
+      }
+
+      setMembers(result.members || []);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "An unexpected error occurred."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadMembers();
+  }, [loadMembers]);
+
+  const filteredMembers = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    if (!query) return members;
+
+    return members.filter(
+      (member) =>
+        member.full_name.toLowerCase().includes(query) ||
+        member.username.toLowerCase().includes(query) ||
+        member.id.toLowerCase().includes(query)
+    );
+  }, [members, search]);
+
+  const formatDate = (date: string) =>
+    new Date(date).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+
   return (
     <main className="workspace-page">
       <div className="workspace-container">
@@ -183,34 +109,27 @@ export default function CommunityMembersPage() {
           <h1>Community Member Management</h1>
 
           <p>
-            A central administrative workspace designed
-            to organise VANTAGE X Community membership,
-            account classifications, member verification,
-            profile administration, membership status,
-            account history and member protection.
+            Manage visibility of VANTAGE X Community
+            membership records through the authorised
+            Super Admin Centre.
           </p>
 
           <div className="workspace-status">
             <span />
-            Member administration — integration pending
+            Live Community database connection
           </div>
         </section>
 
         <section className="workspace-notice">
-          <ShieldCheck size={21} />
-
+          <ShieldCheck size={22} />
           <div>
-            <strong>Member identity and privacy protection</strong>
-
+            <strong>Protected member administration</strong>
             <p>
-              Community member records must be handled
-              through authorised access. This workspace
-              is a proposed administrative structure.
-              It does not currently retrieve, edit,
-              suspend, delete or verify actual member
-              accounts. Existing Community identities,
-              authentication and database records must
-              remain preserved.
+              Member records are retrieved through the
+              authorised Super Admin API. This workspace
+              currently supports viewing and searching
+              member profiles. Account restrictions,
+              role changes and deletion are not enabled.
             </p>
           </div>
         </section>
@@ -219,42 +138,46 @@ export default function CommunityMembersPage() {
           <div className="workspace-section-heading">
             <div>
               <span className="workspace-kicker">
-                MEMBERSHIP CLASSIFICATION
+                COMMUNITY MEMBERSHIP
               </span>
-
-              <h2>Member categories</h2>
-
+              <h2>Registered members</h2>
               <p>
-                Proposed classifications for organising
-                different types of Community participants.
+                Live profile records retrieved from
+                VANTAGE X COMMUNITY.
               </p>
             </div>
+
+            <button
+              type="button"
+              onClick={() => void loadMembers()}
+              disabled={loading}
+              className="workspace-back"
+              style={{ cursor: loading ? "wait" : "pointer" }}
+            >
+              <RefreshCw
+                size={16}
+                className={loading ? "animate-spin" : ""}
+              />
+              Refresh
+            </button>
           </div>
 
-          <div className="management-grid">
-            {memberCategories.map((category) => {
-              const Icon = category.icon;
+          <div className="information-panel">
+            <div className="information-row">
+              <Users size={22} />
+              <div>
+                <strong>{members.length}</strong>
+                <p>Member profiles retrieved</p>
+              </div>
+            </div>
 
-              return (
-                <article
-                  className="management-card"
-                  key={category.title}
-                >
-                  <div className="area-icon">
-                    <Icon size={22} />
-                  </div>
-
-                  <h3>{category.title}</h3>
-
-                  <p>{category.description}</p>
-
-                  <div className="card-bottom">
-                    <span className="pending-dot" />
-                    <span>Proposed classification</span>
-                  </div>
-                </article>
-              );
-            })}
+            <div className="information-row">
+              <Database size={22} />
+              <div>
+                <strong>Connected</strong>
+                <p>Community Supabase database</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -262,164 +185,218 @@ export default function CommunityMembersPage() {
           <div className="workspace-section-heading">
             <div>
               <span className="workspace-kicker">
-                ACCOUNT STATUS
+                MEMBER DIRECTORY
               </span>
-
-              <h2>Membership status framework</h2>
-
+              <h2>Member records</h2>
               <p>
-                Proposed account status classifications
-                for administrative oversight.
+                Search by full name, username or member ID.
               </p>
             </div>
           </div>
 
-          <div className="information-panel">
-            {memberStatuses.map((status, index) => (
-              <div
-                className="information-row"
-                key={status.title}
+          <div style={{ marginBottom: 24 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                border: "1px solid var(--border, #d6dce3)",
+                borderRadius: 12,
+                padding: "12px 15px",
+                background: "var(--background, #fff)",
+              }}
+            >
+              <Search size={19} />
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search Community members..."
+                aria-label="Search Community members"
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  border: 0,
+                  outline: 0,
+                  background: "transparent",
+                  color: "inherit",
+                  fontSize: 15,
+                }}
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label="Clear search"
+                >
+                  <X size={17} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {loading ? (
+            <div className="workspace-empty">
+              <LoaderCircle size={32} className="animate-spin" />
+              <h2>Loading member records</h2>
+              <p>
+                Connecting to the Community database...
+              </p>
+            </div>
+          ) : error ? (
+            <div className="workspace-empty">
+              <AlertCircle size={34} />
+              <h2>Unable to load members</h2>
+              <p>{error}</p>
+              <button
+                type="button"
+                onClick={() => void loadMembers()}
+                className="workspace-back"
               >
-                <span className="workflow-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <RefreshCw size={16} />
+                Try again
+              </button>
+            </div>
+          ) : filteredMembers.length === 0 ? (
+            <div className="workspace-empty">
+              <Users size={34} />
+              <h2>
+                {members.length === 0
+                  ? "No member profiles found"
+                  : "No matching members"}
+              </h2>
+              <p>
+                {members.length === 0
+                  ? "No Community profile records were returned."
+                  : "Try another name or username."}
+              </p>
+            </div>
+          ) : (
+            <div className="management-grid">
+              {filteredMembers.map((member) => (
+                <article
+                  className="management-card"
+                  key={member.id}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 14,
+                      marginBottom: 16,
+                    }}
+                  >
+                    {member.avatar_url ? (
+                      <img
+                        src={member.avatar_url}
+                        alt={`${member.full_name}'s profile`}
+                        style={{
+                          width: 58,
+                          height: 58,
+                          borderRadius: "50%",
+                          objectFit: "cover",
+                          border: "2px solid #c5a36a",
+                        }}
+                      />
+                    ) : (
+                      <div className="area-icon">
+                        <UserRound size={25} />
+                      </div>
+                    )}
 
-                <UserCheck size={18} />
+                    <div style={{ minWidth: 0 }}>
+                      <h3>{member.full_name}</h3>
+                      <p>@{member.username}</p>
+                    </div>
+                  </div>
 
+                  <div className="card-bottom">
+                    <CalendarDays size={15} />
+                    <span>
+                      Joined {formatDate(member.created_at)}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedMember(member)}
+                    className="workspace-back"
+                    style={{ marginTop: 18 }}
+                  >
+                    <Eye size={16} />
+                    View member record
+                  </button>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {selectedMember && (
+          <section className="workspace-section">
+            <div className="information-panel">
+              <div
+                className="workspace-section-heading"
+                style={{ padding: 20 }}
+              >
                 <div>
-                  <strong>{status.title}</strong>
-                  <p>{status.description}</p>
+                  <span className="workspace-kicker">
+                    INDIVIDUAL MEMBER RECORD
+                  </span>
+                  <h2>{selectedMember.full_name}</h2>
+                  <p>@{selectedMember.username}</p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
 
-        <section className="workspace-section">
-          <div className="workspace-section-heading">
-            <div>
-              <span className="workspace-kicker">
-                MEMBER RECORD STRUCTURE
-              </span>
-
-              <h2>Proposed member information</h2>
-
-              <p>
-                The information categories that may be
-                displayed to appropriately authorised
-                administrators.
-              </p>
-            </div>
-          </div>
-
-          <div className="information-panel">
-            {proposedMemberFields.map((field, index) => (
-              <div
-                className="information-row"
-                key={field}
-              >
-                <span className="workflow-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <FileText size={17} />
-                <span>{field}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="workspace-section">
-          <div className="workspace-section-heading">
-            <div>
-              <span className="workspace-kicker">
-                ADMINISTRATIVE CAPABILITIES
-              </span>
-
-              <h2>Planned member management tools</h2>
-
-              <p>
-                Capabilities intended for future
-                authorised member administration.
-              </p>
-            </div>
-          </div>
-
-          <div className="management-grid">
-            {memberTools.map((tool) => {
-              const Icon = tool.icon;
-
-              return (
-                <article
-                  className="management-card"
-                  key={tool.title}
+                <button
+                  type="button"
+                  onClick={() => setSelectedMember(null)}
+                  className="workspace-back"
                 >
-                  <div className="area-icon">
-                    <Icon size={22} />
-                  </div>
-
-                  <h3>{tool.title}</h3>
-
-                  <p>{tool.description}</p>
-
-                  <div className="card-bottom">
-                    <span className="pending-dot" />
-                    <span>Not connected</span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="workspace-section">
-          <div className="workspace-section-heading">
-            <div>
-              <span className="workspace-kicker">
-                MEMBER GOVERNANCE
-              </span>
-
-              <h2>Member protection standards</h2>
-
-              <p>
-                Principles for responsible handling of
-                membership information and account actions.
-              </p>
-            </div>
-          </div>
-
-          <div className="information-panel">
-            {memberProtectionRules.map((rule) => (
-              <div
-                className="information-row"
-                key={rule}
-              >
-                <ShieldCheck size={17} />
-                <span>{rule}</span>
+                  <X size={17} />
+                  Close
+                </button>
               </div>
-            ))}
-          </div>
-        </section>
 
-        <section className="workspace-empty">
-          <Database size={34} />
+              <div className="information-row">
+                <UserRound size={18} />
+                <span>Member ID: {selectedMember.id}</span>
+              </div>
 
-          <h2>No live member records connected</h2>
+              <div className="information-row">
+                <CalendarDays size={18} />
+                <span>
+                  Registration date: {formatDate(selectedMember.created_at)}
+                </span>
+              </div>
 
-          <p>
-            Member search, account verification,
-            profile updates, status changes, restrictions
-            and membership reports are not yet connected
-            to the Community database. Future integration
-            must respect existing identity relationships,
-            database policies and administrator permissions.
-          </p>
+              <div className="information-row">
+                <Database size={18} />
+                <span>
+                  Last profile update: {formatDate(selectedMember.updated_at)}
+                </span>
+              </div>
 
-          <div className="workspace-empty-footer">
-            <Clock3 size={16} />
-            <span>
-              Awaiting verified member data integration.
-            </span>
+              <div className="information-row">
+                <Eye size={18} />
+                <span>
+                  Bio: {selectedMember.bio || "No biography provided"}
+                </span>
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="workspace-notice">
+          <ShieldCheck size={21} />
+          <div>
+            <strong>Administrative safeguards</strong>
+            <p>
+              Profile viewing is enabled. Verification,
+              moderation, suspension, account deletion
+              and role assignment require separately
+              verified permissions, database support
+              and auditable administrative workflows.
+            </p>
           </div>
         </section>
 
@@ -430,5 +407,5 @@ export default function CommunityMembersPage() {
       </div>
     </main>
   );
- }
-      
+    }
+                
