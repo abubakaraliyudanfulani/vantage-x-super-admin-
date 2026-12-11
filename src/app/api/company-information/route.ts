@@ -16,6 +16,7 @@ const allowedFields = [
   "mission",
   "vision",
   "values",
+  "publication_status",
 ] as const;
 
 export async function GET() {
