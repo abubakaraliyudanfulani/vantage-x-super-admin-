@@ -118,12 +118,20 @@ export default function CompanyInformationPage() {
         );
       }
 
-      if (result.company) {
-        setCompany({
-          ...initialCompany,
-          ...result.company,
-        });
-      }
+      
+if (result.company) {
+  setCompany({
+    ...initialCompany,
+    ...result.company,
+  });
+
+  setPublicationStatus(
+    result.company.publication_status === "published"
+      ? "published"
+      : "draft"
+  );
+}
+      
     } catch (error) {
       setSaveMessage(
         error instanceof Error
