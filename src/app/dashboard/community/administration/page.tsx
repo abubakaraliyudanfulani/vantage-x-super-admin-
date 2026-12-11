@@ -26,8 +26,16 @@ import {
   Gauge,
 } from "lucide-react";
 
-const administrationAreas = [
+
   {
+    title: "Member Administration",
+    description:
+      "View registered members and access the authorised Community member directory.",
+    icon: Users,
+    href: "/dashboard/community/members",
+    status: "Connected",
+  },
+
     title: "Community Overview",
     description:
       "Organise central information about the Community platform, its operational structure and administration.",
