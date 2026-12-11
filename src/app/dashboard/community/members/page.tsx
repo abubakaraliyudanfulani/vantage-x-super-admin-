@@ -317,15 +317,14 @@ export default function CommunityMembersPage() {
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedMember(member)}
-                    className="workspace-back"
-                    style={{ marginTop: 18 }}
-                  >
-                    <Eye size={16} />
-                    View member record
-                  </button>
+                  <Link
+  href={`/dashboard/community/members/${member.id}`}
+  className="workspace-back"
+  style={{ marginTop: 18 }}
+>
+  <Eye size={16} />
+  View member record
+</Link>
                 </article>
               ))}
             </div>
