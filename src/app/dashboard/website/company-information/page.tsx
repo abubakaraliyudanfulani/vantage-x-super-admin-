@@ -133,6 +133,47 @@ export default function CompanyInformationPage() {
       return;
     }
 
+    
+async function deleteCompanyAsset(assetType: AssetType) {
+  const confirmed = window.confirm(
+    "Are you sure you want to permanently delete this company asset?"
+  );
+
+  if (!confirmed) return;
+
+  setUploadingAsset(assetType);
+  setAssetMessage("");
+
+  try {
+    const response = await fetch(
+      `/api/company-assets?asset_type=${encodeURIComponent(assetType)}`,
+      { method: "DELETE" }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || "Unable to delete company asset."
+      );
+    }
+
+    await loadCompanyAssets();
+
+    setAssetMessage(
+      result.message || "Company asset deleted successfully."
+    );
+  } catch (error) {
+    setAssetMessage(
+      error instanceof Error
+        ? error.message
+        : "Company asset deletion failed."
+    );
+  } finally {
+    setUploadingAsset("");
+  }
+}
+    
     setUploadingAsset(assetType);
     setAssetMessage("");
 
