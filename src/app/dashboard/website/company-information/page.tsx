@@ -591,7 +591,7 @@ async function deleteCompanyAsset(assetType: AssetType) {
                   </span>
                 )}
 
-                <label className="asset-upload-button">
+                <label className="asset-upload-button"> 
                   {isUploading ? (
                     <>
                       <RefreshCw size={16} />
@@ -603,7 +603,6 @@ async function deleteCompanyAsset(assetType: AssetType) {
                       {asset ? "Replace Asset" : "Upload Asset"}
                     </>
                   )}
-
                   <input
                     type="file"
                     accept={definition.accept}
@@ -620,6 +619,16 @@ async function deleteCompanyAsset(assetType: AssetType) {
                     }}
                   />
                 </label>
+                {asset && (
+  <button
+    type="button"
+    className="asset-delete-button"
+    disabled={uploadingAsset === definition.type}
+    onClick={() => deleteCompanyAsset(definition.type)}
+  >
+    Delete Asset
+  </button>
+)}
               </div>
             );
           })}
