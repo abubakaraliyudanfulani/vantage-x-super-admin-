@@ -79,6 +79,9 @@ const assetDefinitions: {
 export default function CompanyInformationPage() {
   const [company, setCompany] = useState(initialCompany);
   const [showPreview, setShowPreview] = useState(false);
+  const [publicationStatus, setPublicationStatus] = useState<
+  "draft" | "published"
+>("draft");
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
