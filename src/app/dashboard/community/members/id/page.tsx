@@ -146,19 +146,41 @@ export default function CommunityMemberDetailsPage() {
                     gap: 22,
                   }}
                 >
-                  {member.avatar_url ? (
-                    <img
-                      src={member.avatar_url}
-                      alt={`${member.full_name} profile`}
-                      style={{
-                        width: 116,
-                        height: 116,
-                        borderRadius: "50%",
-                        objectFit: "cover",
-                        border: "3px solid #c5a36a",
-                      }}
-                    />
-                  ) : (
+                  
+{member.avatar_url ? (
+  <a
+    href={member.avatar_url}
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Open full-size profile image"
+    style={{
+      display: "inline-block",
+      borderRadius: "50%",
+      lineHeight: 0,
+      cursor: "zoom-in",
+      border: "3px solid #c5a36a",
+      padding: 4,
+      background: "#091725",
+    }}
+  >
+    <img
+      src={member.avatar_url}
+      alt={`${member.full_name} profile`}
+      loading="eager"
+      referrerPolicy="no-referrer"
+      style={{
+        display: "block",
+        width: 160,
+        height: 160,
+        maxWidth: "none",
+        borderRadius: "50%",
+        objectFit: "cover",
+        background: "#091725",
+      }}
+    />
+  </a>
+) : (
+  
                     <div
                       className="area-icon"
                       style={{ width: 116, height: 116 }}
