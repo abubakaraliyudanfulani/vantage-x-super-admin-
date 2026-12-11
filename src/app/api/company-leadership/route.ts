@@ -5,6 +5,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const allowedStatuses = ["draft", "published", "archived"] as const;
 
+type PublicationStatus = (typeof allowedStatuses)[number];
+
 async function authorize() {
   const access = await verifySuperAdminAccess();
 
@@ -55,7 +57,7 @@ export async function GET(request: Request) {
 
     if (
       status !== "all" &&
-      !allowedStatuses.includes(status as (typeof allowedStatuses)[number])
+      !allowedStatuses.includes(status as PublicationStatus)
     ) {
       return NextResponse.json(
         { success: false, error: "Invalid publication filter." },
@@ -98,14 +100,19 @@ export async function GET(request: Request) {
       );
     }
 
+    const total = count || 0;
+    const totalPages = Math.ceil(total / limit);
+
     return NextResponse.json({
       success: true,
       members: data || [],
+      total,
+      totalPages,
       pagination: {
         page,
         limit,
-        total: count || 0,
-        totalPages: Math.ceil((count || 0) / limit),
+        total,
+        totalPages,
       },
     });
   } catch {
@@ -137,28 +144,38 @@ export async function POST(request: Request) {
 
     const input = body as Record<string, unknown>;
 
-    if (!isValidText(input.full_name, 160)) {
+    const fullName =
+      typeof input.full_name === "string"
+        ? input.full_name.trim()
+        : "";
+
+    const position =
+      typeof input.position === "string"
+        ? input.position.trim()
+        : "";
+
+    if (!isValidText(fullName, 160)) {
       return NextResponse.json(
         { success: false, error: "A valid full name is required." },
         { status: 400 }
       );
     }
 
-    if (!isValidText(input.position, 160)) {
+    if (!isValidText(position, 160)) {
       return NextResponse.json(
         { success: false, error: "A valid position is required." },
         { status: 400 }
       );
     }
 
-    const status =
+    const requestedStatus =
       input.publication_status === undefined
         ? "draft"
         : input.publication_status;
 
     if (
-      typeof status !== "string" ||
-      !allowedStatuses.includes(status as (typeof allowedStatuses)[number])
+      typeof requestedStatus !== "string" ||
+      !allowedStatuses.includes(requestedStatus as PublicationStatus)
     ) {
       return NextResponse.json(
         { success: false, error: "Invalid publication status." },
@@ -166,19 +183,24 @@ export async function POST(request: Request) {
       );
     }
 
-    const displayOrder =
+    const publicationStatus =
+      requestedStatus as PublicationStatus;
+
+    const requestedOrder =
       input.display_order === undefined ? 0 : input.display_order;
 
     if (
-      typeof displayOrder !== "number" ||
-      !Number.isInteger(displayOrder) ||
-      displayOrder < 0
+      typeof requestedOrder !== "number" ||
+      !Number.isInteger(requestedOrder) ||
+      requestedOrder < 0
     ) {
       return NextResponse.json(
         { success: false, error: "Invalid display order." },
         { status: 400 }
       );
     }
+
+    const displayOrder = requestedOrder;
 
     if (
       input.is_featured !== undefined &&
@@ -193,7 +215,8 @@ export async function POST(request: Request) {
     if (
       input.biography !== undefined &&
       input.biography !== null &&
-      (typeof input.biography !== "string" || input.biography.length > 10000)
+      (typeof input.biography !== "string" ||
+        input.biography.length > 10000)
     ) {
       return NextResponse.json(
         { success: false, error: "Invalid biography." },
@@ -234,25 +257,30 @@ export async function POST(request: Request) {
       );
     }
 
+    const portraitAssetId =
+      typeof input.portrait_asset_id === "string"
+        ? input.portrait_asset_id
+        : null;
+
     const supabase = await createSupabaseServerClient();
 
     const { data, error } = await supabase
       .from("company_leadership")
       .insert({
-        full_name: input.full_name.trim(),
-        position: input.position.trim(),
+        full_name: fullName,
+        position,
         biography:
           typeof input.biography === "string"
             ? input.biography.trim()
             : null,
-        portrait_asset_id: input.portrait_asset_id || null,
+        portrait_asset_id: portraitAssetId,
         email:
           typeof input.email === "string"
             ? input.email.trim() || null
             : null,
         display_order: displayOrder,
         is_featured: input.is_featured === true,
-        publication_status: status,
+        publication_status: publicationStatus,
         created_by: auth.access.userId,
         updated_by: auth.access.userId,
       })
@@ -283,4 +311,3 @@ export async function POST(request: Request) {
     );
   }
 }
-  
