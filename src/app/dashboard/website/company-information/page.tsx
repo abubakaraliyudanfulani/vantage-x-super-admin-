@@ -34,6 +34,9 @@ const initialCompany = {
 export default function CompanyInformationPage() {
   const [company, setCompany] = useState(initialCompany);
   const [showPreview, setShowPreview] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+const [isSaving, setIsSaving] = useState(false);
+const [saveMessage, setSaveMessage] = useState("");
 
   function updateField(
     field: keyof typeof initialCompany,
@@ -45,6 +48,67 @@ export default function CompanyInformationPage() {
     }));
   }
 
+  useEffect(() => {
+  async function loadCompanyInformation() {
+    try {
+      const response = await fetch("/api/company-information");
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to load company information.");
+      }
+
+      if (result.company) {
+        setCompany({
+          ...initialCompany,
+          ...result.company,
+        });
+      }
+    } catch (error) {
+      setSaveMessage(
+        error instanceof Error ? error.message : "Unable to load information."
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  loadCompanyInformation();
+}, []);
+
+async function saveCompanyInformation() {
+  setIsSaving(true);
+  setSaveMessage("");
+
+  try {
+    const response = await fetch("/api/company-information", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(company),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Unable to save company information.");
+    }
+
+    setCompany({
+      ...initialCompany,
+      ...result.company,
+    });
+
+    setSaveMessage("Company information saved successfully.");
+  } catch (error) {
+    setSaveMessage(
+      error instanceof Error ? error.message : "An unexpected error occurred."
+    );
+  } finally {
+    setIsSaving(false);
+  }
+}
   return (
     <main className="company-workspace">
       <header className="company-topbar">
