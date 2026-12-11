@@ -31,12 +31,26 @@ const initialCompany = {
     "Integrity, Excellence, Innovation, Accountability, Partnership and Customer Satisfaction.",
 };
 
+
+type CompanyAsset = {
+  id: string;
+  asset_type: "company_logo" | "ceo_portrait" | "company_profile";
+  file_name: string;
+  public_url: string;
+  mime_type: string;
+  file_size: number;
+};
+
 export default function CompanyInformationPage() {
   const [company, setCompany] = useState(initialCompany);
   const [showPreview, setShowPreview] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 const [isSaving, setIsSaving] = useState(false);
 const [saveMessage, setSaveMessage] = useState("");
+
+const [assets, setAssets] = useState<CompanyAsset[]>([]);
+const [uploadingAsset, setUploadingAsset] = useState("");
+const [assetMessage, setAssetMessage] = useState("");
 
   function updateField(
     field: keyof typeof initialCompany,
