@@ -153,7 +153,10 @@ if (result.company) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(company),
+        body: JSON.stringify({
+  ...company,
+  publication_status: publicationStatus,
+}),
       });
 
       const result = await response.json();
