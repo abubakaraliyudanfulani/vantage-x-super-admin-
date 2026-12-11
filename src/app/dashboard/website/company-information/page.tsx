@@ -94,6 +94,57 @@ async function saveCompanyInformation() {
   setIsSaving(true);
   setSaveMessage("");
 
+async function loadCompanyAssets() {
+  try {
+    const response = await fetch("/api/company-assets");
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Unable to load company assets.");
+    }
+
+    setAssets(result.assets || []);
+  } catch (error) {
+    setAssetMessage(
+      error instanceof Error ? error.message : "Unable to load assets."
+    );
+  }
+}
+
+async function uploadCompanyAsset(
+  assetType: CompanyAsset["asset_type"],
+  file: File
+) {
+  setUploadingAsset(assetType);
+  setAssetMessage("");
+
+  try {
+    const formData = new FormData();
+    formData.append("asset_type", assetType);
+    formData.append("file", file);
+
+    const response = await fetch("/api/company-assets", {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Asset upload failed.");
+    }
+
+    await loadCompanyAssets();
+    setAssetMessage(result.message || "Asset uploaded successfully.");
+  } catch (error) {
+    setAssetMessage(
+      error instanceof Error ? error.message : "Asset upload failed."
+    );
+  } finally {
+    setUploadingAsset("");
+  }
+}
+  
   try {
     const response = await fetch("/api/company-information", {
       method: "PUT",
