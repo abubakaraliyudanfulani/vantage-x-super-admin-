@@ -20,8 +20,12 @@ const allowedTypes: Record<AssetType, string[]> = {
   company_profile: ["application/pdf"],
 };
 
+async function authorize() {
+  return verifySuperAdminAccess();
+}
+
 export async function GET() {
-  const access = await verifySuperAdminAccess();
+  const access = await authorize();
 
   if (!access.authorized) {
     return NextResponse.json(
@@ -58,7 +62,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const access = await verifySuperAdminAccess();
+  const access = await authorize();
 
   if (!access.authorized) {
     return NextResponse.json(
@@ -69,7 +73,6 @@ export async function POST(request: Request) {
 
   try {
     const formData = await request.formData();
-
     const assetType = formData.get("asset_type");
     const file = formData.get("file");
 
@@ -108,7 +111,10 @@ export async function POST(request: Request) {
 
     const supabase = await createSupabaseServerClient();
 
-    const { data: previousAsset, error: lookupError } = await supabase
+    const {
+      data: previousAsset,
+      error: lookupError,
+    } = await supabase
       .from("company_assets")
       .select("storage_path")
       .eq("asset_type", type)
@@ -125,7 +131,8 @@ export async function POST(request: Request) {
       .replace(/[^a-zA-Z0-9._-]/g, "_")
       .slice(-120);
 
-    const storagePath = `${type}/${crypto.randomUUID()}-${safeFileName}`;
+    const storagePath =
+      `${type}/${crypto.randomUUID()}-${safeFileName}`;
 
     const { error: uploadError } = await supabase.storage
       .from(BUCKET)
@@ -136,7 +143,10 @@ export async function POST(request: Request) {
       });
 
     if (uploadError) {
-      console.error("Company asset upload failed:", uploadError.message);
+      console.error(
+        "Company asset upload failed:",
+        uploadError.message
+      );
 
       return NextResponse.json(
         { error: "Unable to upload the file. Check Storage permissions." },
@@ -148,7 +158,10 @@ export async function POST(request: Request) {
       .from(BUCKET)
       .getPublicUrl(storagePath);
 
-    const { data: savedAsset, error: saveError } = await supabase
+    const {
+      data: savedAsset,
+      error: saveError,
+    } = await supabase
       .from("company_assets")
       .upsert(
         {
@@ -167,9 +180,14 @@ export async function POST(request: Request) {
       .single();
 
     if (saveError) {
-      await supabase.storage.from(BUCKET).remove([storagePath]);
+      await supabase.storage
+        .from(BUCKET)
+        .remove([storagePath]);
 
-      console.error("Company asset registry update failed:", saveError.message);
+      console.error(
+        "Company asset registry update failed:",
+        saveError.message
+      );
 
       return NextResponse.json(
         { error: "File uploaded, but its database record could not be saved." },
@@ -193,5 +211,94 @@ export async function POST(request: Request) {
       { error: "An unexpected upload error occurred." },
       { status: 500 }
     );
-  } 
+  }
 }
+
+export async function DELETE(request: Request) {
+  const access = await authorize();
+
+  if (!access.authorized) {
+    return NextResponse.json(
+      { error: "Access denied." },
+      { status: 403 }
+    );
+  }
+
+  try {
+    const { searchParams } = new URL(request.url);
+    const assetType = searchParams.get("asset_type");
+
+    if (
+      !assetType ||
+      !assetTypes.includes(assetType as AssetType)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid asset type." },
+        { status: 400 }
+      );
+    }
+
+    const supabase = await createSupabaseServerClient();
+
+    const { data: asset, error: lookupError } = await supabase
+      .from("company_assets")
+      .select("id, storage_path")
+      .eq("asset_type", assetType)
+      .maybeSingle();
+
+    if (lookupError) {
+      return NextResponse.json(
+        { error: "Unable to find the company asset." },
+        { status: 500 }
+      );
+    }
+
+    if (!asset) {
+      return NextResponse.json(
+        { error: "This company asset does not exist." },
+        { status: 404 }
+      );
+    }
+
+    const { error: deleteRecordError } = await supabase
+      .from("company_assets")
+      .delete()
+      .eq("id", asset.id);
+
+    if (deleteRecordError) {
+      return NextResponse.json(
+        { error: "Unable to remove the asset record." },
+        { status: 500 }
+      );
+    }
+
+    const { error: storageError } = await supabase.storage
+      .from(BUCKET)
+      .remove([asset.storage_path]);
+
+    if (storageError) {
+      console.error(
+        "Company asset storage cleanup failed:",
+        storageError.message
+      );
+
+      return NextResponse.json({
+        success: true,
+        message:
+          "Asset record removed, but its stored file could not be deleted. Storage cleanup is required.",
+        storageCleanupRequired: true,
+      });
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "Company asset deleted successfully.",
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "An unexpected deletion error occurred." },
+      { status: 500 }
+    );
+  }
+}
+  
