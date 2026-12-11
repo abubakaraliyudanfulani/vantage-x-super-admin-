@@ -28,13 +28,13 @@ import {
 
 
   {
-    title: "Member Administration",
-    description:
-      "View registered members and access the authorised Community member directory.",
-    icon: Users,
-    href: "/dashboard/community/members",
-    status: "Connected",
-  },
+  title: "Member Administration",
+  description:
+    "View registered members and access the authorised Community member directory.",
+  icon: Users,
+  href: "/dashboard/community/members",
+  status: "Connected",
+},
 
     title: "Community Overview",
     description:
