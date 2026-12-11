@@ -2,7 +2,6 @@
 import Link from "next/link";
 import {
   ArrowLeft,
-  Settings,
   Globe,
   Users,
   ShieldCheck,
@@ -16,218 +15,160 @@ import {
   Database,
   LockKeyhole,
   History,
-  Clock3,
-  CheckCircle2,
   Activity,
   Workflow,
   CalendarDays,
   Search,
   Building2,
   Gauge,
+  Settings,
+  Clock3,
+  CheckCircle2,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
+type AdministrationArea = {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  href?: string;
+};
 
+const administrationAreas: AdministrationArea[] = [
   {
-  title: "Member Administration",
-  description:
-    "View registered members and access the authorised Community member directory.",
-  icon: Users,
-  href: "/dashboard/community/members",
-  status: "Connected",
-},
-
+    title: "Member Administration",
+    description: "View registered Community members and access individual member records.",
+    icon: Users,
+    href: "/dashboard/community/members",
+  },
+  {
     title: "Community Overview",
-    description:
-      "Organise central information about the Community platform, its operational structure and administration.",
+    description: "Coordinate the structure, development and administration of the platform.",
     icon: Globe,
   },
   {
     title: "Community Categories",
-    description:
-      "Structure proposed interest categories, educational topics and community discussion areas.",
+    description: "Organise educational, professional, creative and interest-based categories.",
     icon: Layers,
   },
   {
-    title: "Member Administration",
-    description:
-      "Coordinate authorised member administration and account governance.",
-    icon: Users,
-  },
-  {
     title: "Platform Policies",
-    description:
-      "Organise community guidelines, publishing policies and administrative standards.",
+    description: "Maintain community guidelines, publishing standards and administrative policies.",
     icon: ShieldCheck,
   },
   {
     title: "Official Announcements",
-    description:
-      "Plan approved company announcements, platform updates and community notices.",
+    description: "Coordinate company announcements, platform updates and official notices.",
     icon: Megaphone,
   },
   {
     title: "Community Events",
-    description:
-      "Organise proposed community events, educational programmes and engagement activities.",
+    description: "Plan educational programmes, community activities and future events.",
     icon: CalendarDays,
   },
   {
     title: "Communication Operations",
-    description:
-      "Coordinate official communication procedures and community-wide notices.",
+    description: "Organise official communication and community-wide notifications.",
     icon: MessageCircle,
   },
   {
     title: "Content Administration",
-    description:
-      "Oversee administrative procedures for community posts, videos and media.",
+    description: "Coordinate procedures for posts, videos and other published media.",
     icon: Video,
   },
   {
+    title: "Moderation Operations",
+    description: "Establish responsible content review and community safety procedures.",
+    icon: ClipboardList,
+  },
+  {
     title: "Operational Workflows",
-    description:
-      "Structure administrative tasks, review processes and operational responsibilities.",
+    description: "Structure administrative tasks, reviews and approval processes.",
     icon: Workflow,
   },
   {
     title: "Administrative Records",
-    description:
-      "Organise platform administration records, documentation and operational history.",
+    description: "Organise documentation, reports and operational history.",
     icon: FileText,
   },
   {
-    title: "Platform Monitoring",
-    description:
-      "Structure authorised operational monitoring and system oversight.",
-    icon: Activity,
-  },
-  {
-    title: "Administrative Configuration",
-    description:
-      "Organise proposed operational preferences and administration requirements.",
+    title: "Platform Configuration",
+    description: "Plan authorised administrative preferences and platform settings.",
     icon: Settings,
   },
 ];
 
-const operationalPrinciples = [
+const principles = [
   {
-    title: "Centralised Governance",
-    description:
-      "Maintain a clear administrative structure with defined responsibilities and permissions.",
+    title: "Responsible Governance",
+    description: "Administrative authority must follow defined responsibilities and permissions.",
+    icon: ShieldCheck,
   },
   {
-    title: "Member Respect",
-    description:
-      "Promote a welcoming environment that respects member privacy and participation.",
-  },
-  {
-    title: "Professional Communication",
-    description:
-      "Ensure official announcements and platform communications follow approved procedures.",
-  },
-  {
-    title: "Responsible Publishing",
-    description:
-      "Encourage useful, educational, professional and constructive community content.",
-  },
-  {
-    title: "Operational Accountability",
-    description:
-      "Ensure significant administrative decisions are authorised and traceable.",
-  },
-  {
-    title: "Continuous Development",
-    description:
-      "Support the responsible growth and improvement of the Community platform.",
-  },
-];
-
-const administrationControls = [
-  {
-    title: "Administrative Approval",
-    description:
-      "Proposed approval requirements for significant operational changes.",
-    icon: CheckCircle2,
-  },
-  {
-    title: "Policy Documentation",
-    description:
-      "Maintain organised references to approved community policies.",
-    icon: FileText,
-  },
-  {
-    title: "Operational Search",
-    description:
-      "Support authorised discovery of administrative records.",
-    icon: Search,
-  },
-  {
-    title: "Change History",
-    description:
-      "Preserve a record of authorised administrative changes.",
-    icon: History,
-  },
-  {
-    title: "Access Protection",
-    description:
-      "Restrict administrative functions according to assigned permissions.",
+    title: "Member Protection",
+    description: "Respect member privacy, account security and responsible participation.",
     icon: LockKeyhole,
   },
   {
-    title: "Operational Reporting",
-    description:
-      "Prepare reports using verified and authorised platform information.",
-    icon: Gauge,
+    title: "Operational Accountability",
+    description: "Important administrative decisions should be authorised and traceable.",
+    icon: History,
   },
+  {
+    title: "Continuous Development",
+    description: "Support sustainable growth and continuous platform improvement.",
+    icon: Activity,
+  },
+];
+
+const plannedControls = [
+  { title: "Administrative Approval", icon: CheckCircle2 },
+  { title: "Policy Documentation", icon: FileText },
+  { title: "Operational Search", icon: Search },
+  { title: "Activity History", icon: History },
+  { title: "Access Protection", icon: LockKeyhole },
+  { title: "Operational Reporting", icon: Gauge },
 ];
 
 export default function CommunityAdministrationPage() {
   return (
     <main className="workspace-page">
       <div className="workspace-container">
-        <Link
-          href="/dashboard/community"
-          className="workspace-back"
-        >
+
+        <Link href="/dashboard/community" className="workspace-back">
           <ArrowLeft size={17} />
           Back to Community Management
         </Link>
 
         <section className="workspace-hero">
           <div className="workspace-eyebrow">
-            COMMUNITY MANAGEMENT / PLATFORM OPERATIONS
+            VANTAGE X COMMUNITY / ADMINISTRATION CENTRE
           </div>
 
           <h1>Community Administration</h1>
 
           <p>
-            The central operational administration
-            workspace for VANTAGE X COMMUNITY. It provides
-            a proposed framework for platform governance,
-            community categories, official announcements,
-            operational workflows, administration records
-            and coordinated platform oversight.
+            A central workspace for coordinating Community
+            governance, membership, content operations,
+            communication, platform oversight and future
+            administrative integrations.
           </p>
 
           <div className="workspace-status">
             <span />
-            Community operations — integration pending
+            Administration framework
           </div>
         </section>
 
         <section className="workspace-notice">
-          <ShieldCheck size={21} />
-
+          <ShieldCheck size={24} />
           <div>
-            <strong>Preserving the independent Community platform</strong>
-
+            <strong>Independent Community platform protection</strong>
             <p>
-              This administration workspace is designed
-              to provide authorised oversight without
-              replacing the existing Community application,
-              authentication, database or media services.
-              No live platform settings or existing records
-              are modified by this page.
+              This workspace is part of the VANTAGE X Super
+              Admin Centre. It does not replace the existing
+              Community application, authentication, database
+              or media services.
             </p>
           </div>
         </section>
@@ -235,56 +176,42 @@ export default function CommunityAdministrationPage() {
         <section className="workspace-section">
           <div className="workspace-section-heading">
             <div>
-              <span className="workspace-kicker">
-                OPERATIONAL DEPARTMENTS
-              </span>
-
-              <h2>Community administration areas</h2>
-
+              <span className="workspace-kicker">ADMINISTRATION DIRECTORY</span>
+              <h2>Platform administration areas</h2>
               <p>
-                Twelve proposed areas for coordinated
-                Community platform administration.
+                A structured overview of the major Community
+                administration responsibilities.
               </p>
             </div>
           </div>
 
           <div className="management-grid">
-            {administrationAreas.map((area) => {
+            {administrationAreas.map((area, index) => {
               const Icon = area.icon;
 
               return (
-                <article
-                  className="management-card"
-                  key={area.title}
-                >
+                <article className="management-card" key={area.title}>
                   <div className="area-icon">
-                    <Icon size={22} />
+                    <Icon size={23} />
+                  </div>
+
+                  <div className="workspace-card-number">
+                    {String(index + 1).padStart(2, "0")}
                   </div>
 
                   <h3>{area.title}</h3>
-
                   <p>{area.description}</p>
 
-                  
-{"href" in area ? (
-  <Link
-    href={area.href}
-    className="card-bottom"
-    style={{
-      color: "#c5a36a",
-      textDecoration: "none",
-      fontWeight: 600,
-    }}
-  >
-    <span>Open Member Management →</span>
-  </Link>
-) : (
-  <div className="card-bottom">
-    <span className="pending-dot" />
-    <span>Integration pending</span>
-  </div>
-)}
-                  
+                  {area.href ? (
+                    <Link href={area.href} className="card-bottom">
+                      <span>Open Member Directory →</span>
+                    </Link>
+                  ) : (
+                    <div className="card-bottom">
+                      <span className="pending-dot" />
+                      <span>Integration pending</span>
+                    </div>
+                  )}
                 </article>
               );
             })}
@@ -294,70 +221,54 @@ export default function CommunityAdministrationPage() {
         <section className="workspace-section">
           <div className="workspace-section-heading">
             <div>
-              <span className="workspace-kicker">
-                ADMINISTRATIVE GOVERNANCE
-              </span>
-
-              <h2>Community operational principles</h2>
-
+              <span className="workspace-kicker">GOVERNANCE FRAMEWORK</span>
+              <h2>Our operational principles</h2>
               <p>
-                Standards guiding the administration
-                and long-term development of the platform.
+                Standards guiding the responsible administration
+                of VANTAGE X COMMUNITY.
               </p>
             </div>
           </div>
 
           <div className="management-grid">
-            {operationalPrinciples.map((principle) => (
-              <article
-                className="management-card"
-                key={principle.title}
-              >
-                <div className="area-icon">
-                  <ShieldCheck size={22} />
-                </div>
+            {principles.map((principle) => {
+              const Icon = principle.icon;
 
-                <h3>{principle.title}</h3>
-
-                <p>{principle.description}</p>
-              </article>
-            ))}
+              return (
+                <article className="management-card" key={principle.title}>
+                  <div className="area-icon">
+                    <Icon size={23} />
+                  </div>
+                  <h3>{principle.title}</h3>
+                  <p>{principle.description}</p>
+                </article>
+              );
+            })}
           </div>
         </section>
 
         <section className="workspace-section">
           <div className="workspace-section-heading">
             <div>
-              <span className="workspace-kicker">
-                ADMINISTRATIVE CONTROLS
-              </span>
-
-              <h2>Planned operational controls</h2>
-
+              <span className="workspace-kicker">FUTURE CAPABILITIES</span>
+              <h2>Planned administration controls</h2>
               <p>
-                Proposed controls for accountable
-                Community administration.
+                These capabilities require separate development
+                and verified integration before operational use.
               </p>
             </div>
           </div>
 
           <div className="management-grid">
-            {administrationControls.map((control) => {
+            {plannedControls.map((control) => {
               const Icon = control.icon;
 
               return (
-                <article
-                  className="management-card"
-                  key={control.title}
-                >
+                <article className="management-card" key={control.title}>
                   <div className="area-icon">
-                    <Icon size={22} />
+                    <Icon size={23} />
                   </div>
-
                   <h3>{control.title}</h3>
-
-                  <p>{control.description}</p>
-
                   <div className="card-bottom">
                     <span className="pending-dot" />
                     <span>Not connected</span>
@@ -371,114 +282,82 @@ export default function CommunityAdministrationPage() {
         <section className="workspace-section">
           <div className="workspace-section-heading">
             <div>
-              <span className="workspace-kicker">
-                PLATFORM SCOPE
-              </span>
-
-              <h2>Community operational coverage</h2>
-
-              <p>
-                The administration framework is intended
-                to coordinate these major operational areas.
-              </p>
+              <span className="workspace-kicker">PLATFORM COVERAGE</span>
+              <h2>Administration responsibilities</h2>
             </div>
           </div>
 
           <div className="information-panel">
             <div className="information-row">
-              <Users size={18} />
+              <Users size={20} />
               <div>
-                <strong>Community participation</strong>
-                <p>
-                  Membership administration, participation
-                  standards and community classifications.
-                </p>
+                <strong>Membership and participation</strong>
+                <p>Member records, account governance and participation standards.</p>
               </div>
             </div>
 
             <div className="information-row">
-              <Video size={18} />
+              <Video size={20} />
               <div>
-                <strong>Content operations</strong>
-                <p>
-                  Publishing standards, media governance
-                  and content administration procedures.
-                </p>
+                <strong>Content and publishing</strong>
+                <p>Posts, videos, publishing standards and media operations.</p>
               </div>
             </div>
 
             <div className="information-row">
-              <Bell size={18} />
+              <Bell size={20} />
               <div>
-                <strong>Official communication</strong>
-                <p>
-                  Announcements, platform notices and
-                  approved community communications.
-                </p>
+                <strong>Communication and announcements</strong>
+                <p>Official notices, platform updates and communication procedures.</p>
               </div>
             </div>
 
             <div className="information-row">
-              <ClipboardList size={18} />
+              <Database size={20} />
               <div>
-                <strong>Administrative workflows</strong>
-                <p>
-                  Reviews, approvals, operational records
-                  and documented responsibilities.
-                </p>
+                <strong>Records and information</strong>
+                <p>Administrative documentation and authorised platform information.</p>
               </div>
             </div>
 
             <div className="information-row">
-              <LockKeyhole size={18} />
+              <LockKeyhole size={20} />
               <div>
                 <strong>Security and accountability</strong>
-                <p>
-                  Role-based access, administrative controls
-                  and traceable operational decisions.
-                </p>
+                <p>Permission-based access and traceable administrative decisions.</p>
               </div>
             </div>
 
             <div className="information-row">
-              <Building2 size={18} />
+              <Building2 size={20} />
               <div>
                 <strong>Corporate coordination</strong>
-                <p>
-                  Alignment between Community operations
-                  and the wider VANTAGE X ecosystem.
-                </p>
+                <p>Alignment with the wider VANTAGE X business ecosystem.</p>
               </div>
             </div>
           </div>
         </section>
 
         <section className="workspace-empty">
-          <Database size={34} />
+          <Clock3 size={35} />
 
-          <h2>No live administration integration</h2>
+          <h2>Further integrations are pending</h2>
 
           <p>
-            Community category management, announcements,
-            events, operational workflows, policy updates
-            and platform settings are not yet connected
-            to live Community services. Future integrations
-            must be authorised, documented and tested
-            without disrupting existing platform operations.
+            Member Directory access is available through the
+            existing integration. Other administration areas
+            remain planned capabilities and are not presented
+            as live services. Future integrations will be
+            developed and tested without disrupting the
+            existing Community platform.
           </p>
-
-          <div className="workspace-empty-footer">
-            <Clock3 size={16} />
-            <span>
-              Awaiting verified operational integration.
-            </span>
-          </div>
         </section>
 
         <footer className="workspace-footer">
           <span>VANTAGE X GROUP LTD — Estates &amp; Co.</span>
           <span>Building Value. Creating Opportunities.</span>
         </footer>
+
       </div>
     </main>
   );
