@@ -862,6 +862,563 @@ export default function CompanyInformationPage() {
                 </button>
               </div>
             </section>
+          
           )}
+
+          {activeSection === "leadership" && (
+            <section className="vx-panel">
+              <div className="vx-panel-heading">
+                <div>
+                  <p className="vx-eyebrow">EXECUTIVE GOVERNANCE</p>
+                  <h2>Leadership Management</h2>
+                  <p>
+                    Manage the people responsible for the leadership
+                    and strategic direction of VANTAGE X GROUP LTD.
+                  </p>
+                </div>
+                <Users size={26} />
+              </div>
+
+              <div className="vx-leader-card">
+                <div className="vx-leader-avatar">
+                  {getAsset("ceo_portrait") ? (
+                    <img
+                      src={getAsset("ceo_portrait")?.public_url}
+                      alt="Founder and CEO portrait"
+                    />
+                  ) : (
+                    <Users size={38} />
+                  )}
+                </div>
+
+                <div className="vx-leader-details">
+                  <span>FOUNDER & CHIEF EXECUTIVE OFFICER</span>
+                  <h3>{company.founder}</h3>
+                  <p>
+                    Founder and executive leadership of
+                    VANTAGE X GROUP LTD.
+                  </p>
+                  <small>{company.email}</small>
+                </div>
+
+                <span className="vx-status-pill">Executive</span>
+              </div>
+
+              <div className="vx-notice">
+                <ShieldCheck size={20} />
+                <div>
+                  <strong>Leadership records</strong>
+                  <p>
+                    The executive leadership database is separate
+                    from the main company information record.
+                    Additional executive records should be managed
+                    through the dedicated leadership interface
+                    once its API connection is verified.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeSection === "profile" && (
+            <section className="vx-panel">
+              <div className="vx-panel-heading">
+                <div>
+                  <p className="vx-eyebrow">CORPORATE PRESENTATION</p>
+                  <h2>Company Profile Builder</h2>
+                  <p>
+                    Review the information that forms the foundation
+                    of your official company profile.
+                  </p>
+                </div>
+                <BriefcaseBusiness size={26} />
+              </div>
+
+              <div className="vx-profile-preview">
+                <div className="vx-profile-brand">
+                  {getAsset("company_logo") ? (
+                    <img
+                      src={getAsset("company_logo")?.public_url}
+                      alt="VANTAGE X company logo"
+                    />
+                  ) : (
+                    <Building2 size={35} />
+                  )}
+
+                  <div>
+                    <strong>{company.name}</strong>
+                    <span>{company.division}</span>
+                  </div>
+                </div>
+
+                <p className="vx-profile-tagline">{company.tagline}</p>
+
+                <h3>About the Company</h3>
+                <p>{company.overview}</p>
+
+                <div className="vx-profile-columns">
+                  <div>
+                    <Target size={22} />
+                    <h4>Our Mission</h4>
+                    <p>{company.mission}</p>
+                  </div>
+
+                  <div>
+                    <Award size={22} />
+                    <h4>Our Vision</h4>
+                    <p>{company.vision}</p>
+                  </div>
+                </div>
+
+                <h3>Our Corporate Values</h3>
+                <p>{company.values}</p>
+              </div>
+
+              <div className="vx-notice">
+                <FileText size={20} />
+                <div>
+                  <strong>Full corporate profile</strong>
+                  <p>
+                    The complete company profile should include
+                    corporate history, business divisions, services,
+                    strategy, leadership, governance, partnerships
+                    and future ambitions. These additional sections
+                    require their own structured content records.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeSection === "media" && (
+            <section className="vx-panel">
+              <div className="vx-panel-heading">
+                <div>
+                  <p className="vx-eyebrow">CORPORATE RESOURCES</p>
+                  <h2>Corporate Media Library</h2>
+                  <p>
+                    Manage official company photographs, branding
+                    and corporate documents.
+                  </p>
+                </div>
+                <ImageIcon size={26} />
+              </div>
+
+              {assetsLoading ? (
+                <p className="vx-muted">Loading corporate assets...</p>
+              ) : (
+                <div className="vx-media-grid">
+                  {assetDefinitions.map((definition) => {
+                    const asset = getAsset(definition.type);
+                    const busy = uploadingAsset === definition.type;
+
+                    return (
+                      <article className="vx-media-card" key={definition.type}>
+                        <div className="vx-media-card-icon">
+                          {definition.type === "company_logo" && (
+                            <Building2 size={26} />
+                          )}
+                          {definition.type === "ceo_portrait" && (
+                            <Users size={26} />
+                          )}
+                          {definition.type === "company_profile" && (
+                            <FileText size={26} />
+                          )}
+                        </div>
+
+                        <h3>{definition.title}</h3>
+                        <p>{definition.description}</p>
+
+                        {asset ? (
+                          <div className="vx-asset-details">
+                            <CheckCircle2 size={18} />
+                            <div>
+                              <strong>{asset.file_name}</strong>
+                              <span>{formatFileSize(asset.file_size)}</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="vx-muted">
+                            No asset uploaded
+                          </span>
+                        )}
+
+                        {asset && (
+                          <a
+                            href={asset.public_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="vx-text-button"
+                          >
+                            <Eye size={15} />
+                            View Asset
+                            <ExternalLink size={13} />
+                          </a>
+                        )}
+
+                        <label className="vx-button vx-button-outline vx-upload-button">
+                          <Upload size={16} />
+                          {busy
+                            ? "Uploading..."
+                            : asset
+                              ? "Replace Asset"
+                              : "Upload Asset"}
+
+                          <input
+                            type="file"
+                            accept={definition.accept}
+                            hidden
+                            disabled={busy}
+                            onChange={(event) => {
+                              const file = event.target.files?.[0];
+
+                              if (file) {
+                                void uploadCompanyAsset(
+                                  definition.type,
+                                  file
+                                );
+                              }
+
+                              event.target.value = "";
+                            }}
+                          />
+                        </label>
+
+                        {asset && (
+                          <button
+                            type="button"
+                            className="vx-delete-button"
+                            disabled={busy}
+                            onClick={() =>
+                              void deleteCompanyAsset(definition.type)
+                            }
+                          >
+                            <Trash2 size={15} />
+                            Delete Asset
+                          </button>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+
+              {assetMessage && (
+                <div className="vx-message" role="status">
+                  <AlertCircle size={18} />
+                  {assetMessage}
+                </div>
+              )}
+
+              <p className="vx-muted">
+                Maximum upload size: 20 MB per asset.
+                Images are accepted for logos and portraits.
+                PDF is accepted for the company profile.
+              </p>
+            </section>
+          )}
+
+          {activeSection === "documents" && (
+            <section className="vx-panel">
+              <div className="vx-panel-heading">
+                <div>
+                  <p className="vx-eyebrow">OFFICIAL RECORDS</p>
+                  <h2>Documents & Publications</h2>
+                  <p>
+                    Access the official company profile and
+                    corporate publication resources.
+                  </p>
+                </div>
+                <FileText size={26} />
+              </div>
+
+              {getAsset("company_profile") ? (
+                <div className="vx-document-card">
+                  <FileText size={32} />
+                  <div>
+                    <strong>
+                      {getAsset("company_profile")?.file_name}
+                    </strong>
+                    <span>
+                      PDF ·{" "}
+                      {formatFileSize(
+                        getAsset("company_profile")?.file_size || 0
+                      )}
+                    </span>
+                  </div>
+
+                  <a
+                    href={getAsset("company_profile")?.public_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="vx-button vx-button-outline"
+                  >
+                    <Download size={16} />
+                    Open Document
+                  </a>
+                </div>
+              ) : (
+                <div className="vx-empty-state">
+                  <FileText size={36} />
+                  <h3>No company profile uploaded</h3>
+                  <p>
+                    Upload the official corporate profile PDF
+                    through the Media Library.
+                  </p>
+                  <button
+                    type="button"
+                    className="vx-button vx-button-primary"
+                    onClick={() => navigateTo("media")}
+                  >
+                    <Upload size={16} />
+                    Open Media Library
+                  </button>
+                </div>
+              )}
+
+              <div className="vx-notice">
+                <ShieldCheck size={20} />
+                <div>
+                  <strong>Document management</strong>
+                  <p>
+                    Additional document categories, approval
+                    workflows and document version controls
+                    require their dedicated document records.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeSection === "publishing" && (
+            <section className="vx-panel">
+              <div className="vx-panel-heading">
+                <div>
+                  <p className="vx-eyebrow">PUBLIC WEBSITE CONTROL</p>
+                  <h2>Website Publishing</h2>
+                  <p>
+                    Control the publication state of official
+                    company information.
+                  </p>
+                </div>
+                <Globe size={26} />
+              </div>
+
+              <div className="vx-publishing-status">
+                <div>
+                  <span>Current publication status</span>
+                  <strong>
+                    {publicationStatus === "published"
+                      ? "Published"
+                      : "Draft"}
+                  </strong>
+                </div>
+
+                <span
+                  className={`vx-status-pill ${
+                    publicationStatus === "published"
+                      ? "published"
+                      : "draft"
+                  }`}
+                >
+                  {publicationStatus.toUpperCase()}
+                </span>
+              </div>
+
+              <div className="vx-publish-actions">
+                <button
+                  type="button"
+                  className="vx-button vx-button-outline"
+                  onClick={() => setShowPreview(true)}
+                >
+                  <Eye size={17} />
+                  Review Before Publishing
+                </button>
+
+                <button
+                  type="button"
+                  className="vx-button vx-button-primary"
+                  disabled={isSaving || isLoading}
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      "Publish the current company information? This will make it available to public website visitors if the publishing API and public website connection are configured."
+                    );
+
+                    if (confirmed) {
+                      void saveCompanyInformation("published");
+                    }
+                  }}
+                >
+                  <Send size={17} />
+                  {isSaving ? "Publishing..." : "Publish Information"}
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className="vx-button vx-button-outline"
+                disabled={isSaving || isLoading}
+                onClick={() => {
+                  const confirmed = window.confirm(
+                    "Return company information to draft status?"
+                  );
+
+                  if (confirmed) {
+                    void saveCompanyInformation("draft");
+                  }
+                }}
+              >
+                <Archive size={16} />
+                Move Back to Draft
+              </button>
+
+              <div className="vx-notice">
+                <ShieldCheck size={20} />
+                <div>
+                  <strong>Publishing connection verification</strong>
+                  <p>
+                    Publication status is submitted through the
+                    company information API. The API must explicitly
+                    permit publication_status updates, and the public
+                    website must be configured to retrieve published
+                    records before this workflow is considered live.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {activeSection === "history" && (
+            <section className="vx-panel">
+              <div className="vx-panel-heading">
+                <div>
+                  <p className="vx-eyebrow">RECORD MANAGEMENT</p>
+                  <h2>Version History</h2>
+                  <p>
+                    Review and restore previous company information
+                    snapshots.
+                  </p>
+                </div>
+                <History size={26} />
+              </div>
+
+              <div className="vx-empty-state">
+                <History size={38} />
+                <h3>Company Information Versions</h3>
+                <p>
+                  Open the dedicated version history workspace
+                  to inspect saved snapshots and available
+                  restoration operations.
+                </p>
+
+                <Link
+                  href="/dashboard/website/company-information/versions"
+                  className="vx-button vx-button-primary"
+                >
+                  <History size={17} />
+                  Open Version History
+                </Link>
+              </div>
+            </section>
+          )}
+
+          {activeSection === "governance" && (
+            <section className="vx-panel">
+              <div className="vx-panel-heading">
+                <div>
+                  <p className="vx-eyebrow">SECURITY & ACCOUNTABILITY</p>
+                  <h2>Governance & Activity</h2>
+                  <p>
+                    Review the governance principles protecting
+                    corporate information.
+                  </p>
+                </div>
+                <ShieldCheck size={26} />
+              </div>
+
+              <div className="vx-governance-grid">
+                <article>
+                  <ShieldCheck size={25} />
+                  <h3>Administrative Protection</h3>
+                  <p>
+                    Corporate management actions use the
+                    protected administration API.
+                  </p>
+                </article>
+
+                <article>
+                  <History size={25} />
+                  <h3>Version Records</h3>
+                  <p>
+                    Company information snapshots can be reviewed
+                    through the version history workspace.
+                  </p>
+                </article>
+
+                <article>
+                  <Users size={25} />
+                  <h3>Executive Authority</h3>
+                  <p>
+                    Access depends on the configured executive
+                    permissions and active administrator status.
+                  </p>
+                </article>
+
+                <article>
+                  <Activity size={25} />
+                  <h3>Accountability</h3>
+                  <p>
+                    Administrative actions should be recorded
+                    through the platform audit system.
+                  </p>
+                </article>
+              </div>
+            </section>
+          )}
+
+          {showPreview && (
+            <div className="vx-preview-overlay">
+              <section
+                className="vx-preview-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Company information preview"
+              >
+                <div className="vx-preview-header">
+                  <div>
+                    <p className="vx-eyebrow">PUBLIC PRESENTATION</p>
+                    <h2>Company Information Preview</h2>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="vx-icon-button"
+                    onClick={() => setShowPreview(false)}
+                    aria-label="Close preview"
+                  >
+                    <X size={21} />
+                  </button>
+                </div>
+
+                <div className="vx-preview-brand">
+                  {getAsset("company_logo") && (
+                    <img
+                      src={getAsset("company_logo")?.public_url}
+                      alt="Company logo"
+                    />
+                  )}
+
+                  <span>{company.division}</span>
+                  <h2>{company.name}</h2>
+                  <p>{company.tagline}</p>
+                </div>
+
+                <div className="vx-preview-body">
+                  <h3>About Our Company</h3>
+                  <p>{company.overview}</p>
+
+                  <div className="vx-preview-grid">
+                    <div>
+       
               
         
