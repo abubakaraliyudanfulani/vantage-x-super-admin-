@@ -2029,3 +2029,26 @@
     padding: 18px;
   }
 }
+.asset-delete-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border: 1px solid #b94b4b;
+  border-radius: 9px;
+  background: transparent;
+  color: #b94b4b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.asset-delete-button:hover {
+  background: #b94b4b;
+  color: #ffffff;
+}
+
+.asset-delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
