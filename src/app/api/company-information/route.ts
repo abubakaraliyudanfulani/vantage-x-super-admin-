@@ -105,6 +105,21 @@ export async function PUT(request: Request) {
         typeof value === "string" ? value.trim() : "";
     }
 
+    
+if (
+  company.publication_status !== undefined &&
+  company.publication_status !== "draft" &&
+  company.publication_status !== "published"
+) {
+  return NextResponse.json(
+    {
+      error:
+        "Publication status must be draft or published.",
+    },
+    { status: 400 }
+  );
+}
+    
     if (!company.name?.trim()) {
       return NextResponse.json(
         { error: "Company name is required." },
