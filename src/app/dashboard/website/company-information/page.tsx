@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,6 +11,9 @@ import {
   FileText,
   Image as ImageIcon,
   CheckCircle2,
+  Upload,
+  RefreshCw,
+  ExternalLink,
 } from "lucide-react";
 
 const initialCompany = {
@@ -31,26 +35,56 @@ const initialCompany = {
     "Integrity, Excellence, Innovation, Accountability, Partnership and Customer Satisfaction.",
 };
 
-
 type CompanyAsset = {
   id: string;
   asset_type: "company_logo" | "ceo_portrait" | "company_profile";
   file_name: string;
+  storage_path: string;
   public_url: string;
   mime_type: string;
   file_size: number;
 };
 
+type AssetType = CompanyAsset["asset_type"];
+
+const assetDefinitions: {
+  type: AssetType;
+  title: string;
+  description: string;
+  accept: string;
+}[] = [
+  {
+    type: "company_logo",
+    title: "Company Logo",
+    description: "Official VANTAGE X corporate logo.",
+    accept: "image/png,image/jpeg,image/webp",
+  },
+  {
+    type: "ceo_portrait",
+    title: "CEO Portrait",
+    description: "Official founder and CEO photograph.",
+    accept: "image/png,image/jpeg,image/webp",
+  },
+  {
+    type: "company_profile",
+    title: "Company Profile",
+    description: "Official corporate profile PDF document.",
+    accept: "application/pdf",
+  },
+];
+
 export default function CompanyInformationPage() {
   const [company, setCompany] = useState(initialCompany);
   const [showPreview, setShowPreview] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-const [isSaving, setIsSaving] = useState(false);
-const [saveMessage, setSaveMessage] = useState("");
 
-const [assets, setAssets] = useState<CompanyAsset[]>([]);
-const [uploadingAsset, setUploadingAsset] = useState("");
-const [assetMessage, setAssetMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
+
+  const [assets, setAssets] = useState<CompanyAsset[]>([]);
+  const [assetsLoading, setAssetsLoading] = useState(true);
+  const [uploadingAsset, setUploadingAsset] = useState("");
+  const [assetMessage, setAssetMessage] = useState("");
 
   function updateField(
     field: keyof typeof initialCompany,
@@ -62,14 +96,93 @@ const [assetMessage, setAssetMessage] = useState("");
     }));
   }
 
-  useEffect(() => {
-  async function loadCompanyInformation() {
+  async function loadCompanyAssets() {
+    setAssetsLoading(true);
+
     try {
-      const response = await fetch("/api/company-information");
+      const response = await fetch("/api/company-assets", {
+        cache: "no-store",
+      });
+
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Unable to load company information.");
+        throw new Error(
+          result.error || "Unable to load company assets."
+        );
+      }
+
+      setAssets(result.assets || []);
+    } catch (error) {
+      setAssetMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to load company assets."
+      );
+    } finally {
+      setAssetsLoading(false);
+    }
+  }
+
+  async function uploadCompanyAsset(
+    assetType: AssetType,
+    file: File
+  ) {
+    if (file.size === 0 || file.size > 20 * 1024 * 1024) {
+      setAssetMessage("File must be larger than 0 and no bigger than 20 MB.");
+      return;
+    }
+
+    setUploadingAsset(assetType);
+    setAssetMessage("");
+
+    try {
+      const formData = new FormData();
+
+      formData.append("asset_type", assetType);
+      formData.append("file", file);
+
+      const response = await fetch("/api/company-assets", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Company asset upload failed."
+        );
+      }
+
+      await loadCompanyAssets();
+
+      setAssetMessage(
+        result.message || "Company asset uploaded successfully."
+      );
+    } catch (error) {
+      setAssetMessage(
+        error instanceof Error
+          ? error.message
+          : "Company asset upload failed."
+      );
+    } finally {
+      setUploadingAsset("");
+    }
+  }
+
+  async function loadCompanyInformation() {
+    try {
+      const response = await fetch("/api/company-information", {
+        cache: "no-store",
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Unable to load company information."
+        );
       }
 
       if (result.company) {
@@ -80,108 +193,73 @@ const [assetMessage, setAssetMessage] = useState("");
       }
     } catch (error) {
       setSaveMessage(
-        error instanceof Error ? error.message : "Unable to load information."
+        error instanceof Error
+          ? error.message
+          : "Unable to load company information."
       );
     } finally {
       setIsLoading(false);
     }
   }
 
+  async function saveCompanyInformation() {
+    setIsSaving(true);
+    setSaveMessage("");
+
+    try {
+      const response = await fetch("/api/company-information", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(company),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Unable to save company information."
+        );
+      }
+
+      setCompany({
+        ...initialCompany,
+        ...result.company,
+      });
+
+      setSaveMessage("Company information saved successfully.");
+    } catch (error) {
+      setSaveMessage(
+        error instanceof Error
+          ? error.message
+          : "An unexpected error occurred."
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  useEffect(() => {
     loadCompanyAssets();
-  loadCompanyInformation();
-}, []);
+    loadCompanyInformation();
+  }, []);
 
-async function saveCompanyInformation() {
-  setIsSaving(true);
-  setSaveMessage("");
-
-async function loadCompanyAssets() {
-  try {
-    const response = await fetch("/api/company-assets");
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Unable to load company assets.");
-    }
-
-    setAssets(result.assets || []);
-  } catch (error) {
-    setAssetMessage(
-      error instanceof Error ? error.message : "Unable to load assets."
-    );
+  function getAsset(type: AssetType) {
+    return assets.find((asset) => asset.asset_type === type);
   }
-}
 
-async function uploadCompanyAsset(
-  assetType: CompanyAsset["asset_type"],
-  file: File
-) {
-  setUploadingAsset(assetType);
-  setAssetMessage("");
-
-  try {
-    const formData = new FormData();
-    formData.append("asset_type", assetType);
-    formData.append("file", file);
-
-    const response = await fetch("/api/company-assets", {
-      method: "POST",
-      body: formData,
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Asset upload failed.");
-    }
-
-    await loadCompanyAssets();
-    setAssetMessage(result.message || "Asset uploaded successfully.");
-  } catch (error) {
-    setAssetMessage(
-      error instanceof Error ? error.message : "Asset upload failed."
-    );
-  } finally {
-    setUploadingAsset("");
-  }
-}
-  
-  try {
-    const response = await fetch("/api/company-information", {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(company),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Unable to save company information.");
-    }
-
-    setCompany({
-      ...initialCompany,
-      ...result.company,
-    });
-
-    setSaveMessage("Company information saved successfully.");
-  } catch (error) {
-    setSaveMessage(
-      error instanceof Error ? error.message : "An unexpected error occurred."
-    );
-  } finally {
-    setIsSaving(false);
-  }
-}
   return (
     <main className="company-workspace">
       <header className="company-topbar">
-        <Link href="/dashboard/website" className="back-link">
+        <Link
+          href="/dashboard/website"
+          className="back-link"
+        >
           <ArrowLeft size={17} />
           Back to Website Management
         </Link>
+
         <span className="workspace-label">
           VANTAGE X GROUP LTD · ADMINISTRATION
         </span>
@@ -191,8 +269,13 @@ async function uploadCompanyAsset(
         <div className="hero-icon">
           <Building2 size={30} />
         </div>
-        <p className="eyebrow">CORPORATE WEBSITE MANAGEMENT</p>
+
+        <p className="eyebrow">
+          CORPORATE WEBSITE MANAGEMENT
+        </p>
+
         <h1>Company Information</h1>
+
         <p>
           Manage the corporate identity, official company details,
           mission, vision and public-facing business information
@@ -201,58 +284,78 @@ async function uploadCompanyAsset(
 
         <div className="hero-actions">
           <button
+            type="button"
             className="primary-action"
             onClick={() => setShowPreview(!showPreview)}
           >
             <Eye size={17} />
             {showPreview ? "Close Preview" : "Preview Information"}
           </button>
+
           <span className="draft-status">
             <ShieldCheck size={15} />
-            Local draft · Not published
+            Database managed · Publishing not connected
           </span>
         </div>
       </section>
 
       <section className="company-notice">
         <ShieldCheck size={21} />
+
         <div>
           <strong>Administrative protection</strong>
           <p>
-            Changes made here are temporary previews. They do not
-            update the public website until a verified saving and
-            publishing connection is implemented.
+            Company information is saved in the administration
+            database. Public website publishing is a separate
+            integration and is not yet connected.
           </p>
         </div>
       </section>
 
       {showPreview && (
         <section className="company-preview">
-          <p className="eyebrow">PUBLIC INFORMATION PREVIEW</p>
+          <p className="eyebrow">
+            PUBLIC INFORMATION PREVIEW
+          </p>
+
           <h2>{company.name}</h2>
           <h3>{company.division}</h3>
-          <p className="preview-tagline">{company.tagline}</p>
+
+          <p className="preview-tagline">
+            {company.tagline}
+          </p>
+
           <p>{company.overview}</p>
+
           <div className="preview-grid">
             <div>
               <strong>Our Mission</strong>
               <p>{company.mission}</p>
             </div>
+
             <div>
               <strong>Our Vision</strong>
               <p>{company.vision}</p>
             </div>
           </div>
+
+          <div>
+            <strong>Our Values</strong>
+            <p>{company.values}</p>
+          </div>
         </section>
       )}
-      
+
       <section className="company-section">
         <div className="section-heading">
           <div>
             <p className="eyebrow">CORPORATE IDENTITY</p>
             <h2>Official Company Details</h2>
-            <p>Update the information displayed in your corporate profile.</p>
+            <p>
+              Update the information displayed in your corporate profile.
+            </p>
           </div>
+
           <Building2 size={25} />
         </div>
 
@@ -374,69 +477,161 @@ async function uploadCompanyAsset(
           <div>
             <p className="eyebrow">CORPORATE MEDIA</p>
             <h2>Company Assets</h2>
-            <p>Prepare the visual identity and official documents area.</p>
+            <p>
+              Upload, replace and manage official corporate assets.
+            </p>
           </div>
+
           <ImageIcon size={25} />
         </div>
 
+        {assetsLoading && (
+          <p className="asset-status">
+            Loading corporate assets...
+          </p>
+        )}
+
         <div className="asset-grid">
-          <div className="asset-card">
-            <Building2 size={25} />
-            <h3>Company Logo</h3>
-            <p>Logo management will be connected after storage is verified.</p>
-            <span>Storage integration pending</span>
-          </div>
+          {assetDefinitions.map((definition) => {
+            const asset = getAsset(definition.type);
+            const isUploading =
+              uploadingAsset === definition.type;
 
-          <div className="asset-card">
-            <ImageIcon size={25} />
-            <h3>CEO Portrait</h3>
-            <p>Prepare the official founder photograph for the website.</p>
-            <span>Storage integration pending</span>
-          </div>
+            return (
+              <div className="asset-card" key={definition.type}>
+                {definition.type === "company_logo" && (
+                  <Building2 size={25} />
+                )}
 
-          <div className="asset-card">
-            <FileText size={25} />
-            <h3>Company Profile</h3>
-            <p>Prepare the official corporate profile document.</p>
-            <span>Document integration pending</span>
-          </div>
+                {definition.type === "ceo_portrait" && (
+                  <ImageIcon size={25} />
+                )}
+
+                {definition.type === "company_profile" && (
+                  <FileText size={25} />
+                )}
+
+                <h3>{definition.title}</h3>
+                <p>{definition.description}</p>
+
+                {asset && (
+                  <div className="asset-preview">
+                    {definition.type !== "company_profile" ? (
+                      <img
+                        src={asset.public_url}
+                        alt={definition.title}
+                        className={
+                          definition.type === "ceo_portrait"
+                            ? "ceo-asset-image"
+                            : "company-logo-image"
+                        }
+                      />
+                    ) : (
+                      <FileText size={35} />
+                    )}
+
+                    <strong>{asset.file_name}</strong>
+
+                    <a
+                      href={asset.public_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View asset <ExternalLink size={13} />
+                    </a>
+                  </div>
+                )}
+
+                {!asset && (
+                  <span>
+                    {assetsLoading
+                      ? "Checking storage..."
+                      : "No asset uploaded yet"}
+                  </span>
+                )}
+
+                <label className="asset-upload-button">
+                  {isUploading ? (
+                    <>
+                      <RefreshCw size={16} />
+                      Uploading...
+                    </>
+                  ) : (
+                    <>
+                      <Upload size={16} />
+                      {asset ? "Replace Asset" : "Upload Asset"}
+                    </>
+                  )}
+
+                  <input
+                    type="file"
+                    accept={definition.accept}
+                    disabled={isUploading || assetsLoading}
+                    hidden
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+
+                      if (file) {
+                        uploadCompanyAsset(definition.type, file);
+                      }
+
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              </div>
+            );
+          })}
         </div>
+
+        {assetMessage && (
+          <p className="asset-status" role="status">
+            {assetMessage}
+          </p>
+        )}
+
+        <p className="asset-status">
+          Maximum upload size: 20 MB per file. Images are accepted
+          for the logo and CEO portrait. PDF is accepted for the
+          company profile.
+        </p>
       </section>
 
-      
-      
-<section className="company-bottom">
-  <div>
-    <CheckCircle2 size={19} />
-    <span>
-      {isLoading
-        ? "Loading company information..."
-        : saveMessage || "Your company information is ready for review."}
-    </span>
-  </div>
+      <section className="company-bottom">
+        <div>
+          <CheckCircle2 size={19} />
 
-  <div className="hero-actions">
-    <button
-      type="button"
-      onClick={() => setShowPreview(true)}
-      className="primary-action"
-    >
-      <Eye size={17} />
-      Review Company Profile
-    </button>
+          <span>
+            {isLoading
+              ? "Loading company information..."
+              : saveMessage ||
+                "Company information is ready for review."}
+          </span>
+        </div>
 
-    <button
-      type="button"
-      onClick={saveCompanyInformation}
-      className="primary-action"
-      disabled={isLoading || isSaving}
-    >
-      <CheckCircle2 size={17} />
-      {isSaving ? "Saving..." : "Save Company Information"}
-    </button>
-  </div>
-</section>
-      
+        <div className="hero-actions">
+          <button
+            type="button"
+            onClick={() => setShowPreview(true)}
+            className="primary-action"
+          >
+            <Eye size={17} />
+            Review Company Profile
+          </button>
+
+          <button
+            type="button"
+            onClick={saveCompanyInformation}
+            className="primary-action"
+            disabled={isLoading || isSaving}
+          >
+            <CheckCircle2 size={17} />
+            {isSaving
+              ? "Saving..."
+              : "Save Company Information"}
+          </button>
+        </div>
+      </section>
     </main>
   );
 }
