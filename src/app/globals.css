@@ -2052,3 +2052,38 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* Corporate asset upload button */
+.asset-upload-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid #c5a36a;
+  border-radius: 10px;
+  background: #c5a36a;
+  color: #091725;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.asset-upload-button:hover {
+  background: #091725;
+  color: #c5a36a;
+  border-color: #c5a36a;
+  transform: translateY(-1px);
+}
+
+.asset-upload-button:active {
+  transform: scale(0.98);
+}
+
+.asset-upload-button input {
+  display: none;
+}
