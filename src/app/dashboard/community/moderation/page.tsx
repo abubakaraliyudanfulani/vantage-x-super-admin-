@@ -7,7 +7,7 @@ import {
   Flag,
   FileText,
   Video,
-  Image,
+  Image as ImageIcon,
   MessageCircle,
   Search,
   ClipboardCheck,
@@ -23,269 +23,244 @@ import {
   Gavel,
   Filter,
   Archive,
+  Activity,
+  Fingerprint,
+  ChevronRight,
+  CircleDot,
+  Shield,
 } from "lucide-react";
 
-const moderationAreas = [
+const departments = [
   {
     title: "Post Moderation",
-    description:
-      "Review reported and submitted text posts against applicable community policies.",
+    description: "Review text publications and reported community posts.",
     icon: FileText,
+    color: "gold",
   },
   {
     title: "Video Moderation",
-    description:
-      "Structure review procedures for short-form videos and other uploaded video content.",
+    description: "Oversee video publications and reported media.",
     icon: Video,
+    color: "blue",
   },
   {
     title: "Image Moderation",
-    description:
-      "Review reported photographs, graphics and image-based publications.",
-    icon: Image,
+    description: "Review photographs, graphics and visual content.",
+    icon: ImageIcon,
+    color: "purple",
   },
   {
     title: "Comment Moderation",
-    description:
-      "Organise review of comments, discussions and reported interactions.",
+    description: "Monitor discussions, comments and reported interactions.",
     icon: MessageCircle,
+    color: "green",
   },
   {
     title: "Member Reports",
-    description:
-      "Receive and organise reports submitted by community members.",
+    description: "Organise reports and community safety concerns.",
     icon: Flag,
+    color: "red",
   },
   {
     title: "Policy Enforcement",
-    description:
-      "Structure authorised moderation decisions and policy enforcement procedures.",
+    description: "Coordinate authorised decisions and policy compliance.",
     icon: Gavel,
+    color: "gold",
   },
 ];
 
-const moderationCategories = [
-  {
-    title: "Harassment and Abuse",
-    description:
-      "Reports involving targeted harassment, intimidation or abusive behaviour.",
-  },
-  {
-    title: "Spam and Misleading Content",
-    description:
-      "Unwanted repetitive content, deceptive promotions and misleading material.",
-  },
-  {
-    title: "Impersonation",
-    description:
-      "Reports concerning misleading identities or unauthorised representation.",
-  },
-  {
-    title: "Privacy Violations",
-    description:
-      "Content that may expose confidential or private personal information.",
-  },
-  {
-    title: "Intellectual Property",
-    description:
-      "Reports involving potential copyright or other intellectual property concerns.",
-  },
-  {
-    title: "Other Policy Concerns",
-    description:
-      "Other reported matters requiring review under applicable platform policies.",
-  },
+const categories = [
+  ["Harassment and Abuse", "Targeted harassment, intimidation and abusive conduct."],
+  ["Spam and Misleading Content", "Repetitive, deceptive or misleading publications."],
+  ["Impersonation", "Misleading identities and unauthorised representation."],
+  ["Privacy Violations", "Exposure of confidential or personal information."],
+  ["Intellectual Property", "Potential copyright and ownership concerns."],
+  ["Other Policy Concerns", "Additional matters requiring authorised review."],
 ];
 
-const moderationStages = [
-  {
-    title: "Report Submitted",
-    description:
-      "A community report or moderation concern is received.",
-  },
-  {
-    title: "Initial Assessment",
-    description:
-      "The report is checked for completeness and appropriate classification.",
-  },
-  {
-    title: "Under Investigation",
-    description:
-      "An authorised reviewer examines the relevant information.",
-  },
-  {
-    title: "Decision Review",
-    description:
-      "The proposed moderation outcome is assessed under applicable policies.",
-  },
-  {
-    title: "Decision Recorded",
-    description:
-      "An authorised decision and its supporting reason are documented.",
-  },
-  {
-    title: "Case Closed",
-    description:
-      "The case is concluded or archived according to retention requirements.",
-  },
+const stages = [
+  ["Report Submitted", "A report or safety concern is received."],
+  ["Initial Assessment", "The report is checked and classified."],
+  ["Under Investigation", "An authorised reviewer examines the evidence."],
+  ["Decision Review", "The proposed outcome is assessed."],
+  ["Decision Recorded", "The authorised decision is documented."],
+  ["Case Closed", "The case is concluded and appropriately archived."],
 ];
 
-const moderationRecordFields = [
-  "Moderation case ID",
-  "Reported content reference",
-  "Reporting member reference",
-  "Content creator reference",
-  "Report category",
-  "Date received",
-  "Assigned reviewer",
-  "Investigation notes reference",
-  "Applicable policy reference",
-  "Decision and supporting reason",
-  "Action authorisation reference",
-  "Appeal or review status",
-  "Case resolution date",
-  "Audit history reference",
-];
-
-const moderationTools = [
+const safeguards = [
   {
-    title: "Moderation Queue",
-    description:
-      "Organise reports and cases awaiting authorised assessment.",
-    icon: ClipboardCheck,
-  },
-  {
-    title: "Report Search",
-    description:
-      "Structure authorised searches across moderation case records.",
-    icon: Search,
-  },
-  {
-    title: "Case Classification",
-    description:
-      "Organise reports by policy category and review priority.",
-    icon: Filter,
-  },
-  {
-    title: "Evidence Review",
-    description:
-      "Structure controlled access to relevant content and case information.",
-    icon: Eye,
-  },
-  {
-    title: "Decision Records",
-    description:
-      "Maintain documented moderation decisions and their authorisation.",
+    title: "Fair Review",
+    description: "Reports are assessed objectively. A report alone is not proof of wrongdoing.",
     icon: Scale,
   },
   {
-    title: "Case History",
-    description:
-      "Preserve traceable moderation activity and resolution history.",
-    icon: History,
+    title: "Privacy Protection",
+    description: "Sensitive member and case information remains restricted.",
+    icon: LockKeyhole,
+  },
+  {
+    title: "Accountability",
+    description: "Significant decisions should have documented reasons.",
+    icon: ClipboardCheck,
+  },
+  {
+    title: "Evidence Preservation",
+    description: "Relevant information should be preserved under approved policies.",
+    icon: Archive,
   },
 ];
 
-const moderationStandards = [
-  "Apply community policies consistently and fairly.",
-  "Do not treat an unverified report as proof of a violation.",
-  "Protect the identity and privacy of reporting members.",
-  "Restrict sensitive case information to authorised personnel.",
-  "Document the reasons supporting significant moderation decisions.",
-  "Provide appropriate review or appeal procedures where applicable.",
-  "Preserve relevant evidence according to approved retention policies.",
-  "Separate investigation, approval and enforcement responsibilities where required.",
-  "Protect legitimate expression while enforcing applicable platform policies.",
-  "Record administrative moderation actions in an auditable manner.",
+const tools = [
+  ["Moderation Queue", "Organised review of incoming cases.", ClipboardCheck],
+  ["Report Search", "Find and review moderation records.", Search],
+  ["Evidence Review", "Examine relevant content and case information.", Eye],
+  ["Decision Records", "Document authorised moderation outcomes.", Scale],
+  ["Case History", "Maintain a traceable record of decisions.", History],
+  ["Policy Controls", "Reference approved community standards.", ShieldCheck],
 ];
 
 export default function CommunityModerationPage() {
   return (
     <main className="workspace-page">
-      <div className="workspace-container">
-        <Link
-          href="/dashboard/community"
-          className="workspace-back"
-        >
+      <div className="workspace-container moderation-page">
+
+        <Link href="/dashboard/community" className="workspace-back">
           <ArrowLeft size={17} />
           Back to Community Management
         </Link>
 
-        <section className="workspace-hero">
-          <div className="workspace-eyebrow">
-            COMMUNITY MANAGEMENT / TRUST AND SAFETY
-          </div>
+        <section className="moderation-hero">
+          <div className="moderation-hero-content">
+            <div className="moderation-eyebrow">
+              <ShieldCheck size={15} />
+              VANTAGE X COMMUNITY / TRUST & SAFETY
+            </div>
 
-          <h1>Community Content Moderation</h1>
-
-          <p>
-            A central moderation administration workspace
-            designed to organise content reports,
-            investigations, policy assessments,
-            moderation decisions, case history and
-            community protection procedures.
-          </p>
-
-          <div className="workspace-status">
-            <span />
-            Moderation administration — integration pending
-          </div>
-        </section>
-
-        <section className="workspace-notice">
-          <ShieldCheck size={21} />
-
-          <div>
-            <strong>Fair, accountable and responsible moderation</strong>
+            <h1>Content Moderation Centre</h1>
 
             <p>
-              Moderation decisions should be based on
-              documented policies, relevant evidence
-              and authorised review procedures. A report
-              alone does not establish that a violation
-              occurred. This workspace does not currently
-              review, remove, restrict or restore actual
-              Community content.
+              Protecting the quality, integrity and safety of
+              VANTAGE X COMMUNITY through responsible content
+              oversight, transparent review procedures and
+              accountable administrative governance.
+            </p>
+
+            <div className="moderation-hero-status">
+              <span className="moderation-live-dot" />
+              Moderation workspace
+              <span className="moderation-status-divider" />
+              <span>Integration pending</span>
+            </div>
+          </div>
+
+          <div className="moderation-hero-symbol">
+            <div className="moderation-shield-ring">
+              <ShieldCheck size={76} strokeWidth={1.1} />
+            </div>
+            <span>TRUST · SAFETY · INTEGRITY</span>
+          </div>
+
+          <div className="moderation-hero-decoration" />
+        </section>
+
+        <section className="moderation-notice">
+          <div className="moderation-notice-icon">
+            <ShieldAlert size={23} />
+          </div>
+          <div>
+            <strong>Responsible moderation and member protection</strong>
+            <p>
+              Every report deserves appropriate assessment.
+              Decisions should follow documented policies,
+              relevant evidence and authorised procedures.
+              This workspace is currently a design interface;
+              it does not yet perform live moderation actions.
             </p>
           </div>
         </section>
 
-        <section className="workspace-section">
-          <div className="workspace-section-heading">
+        <section className="moderation-overview">
+          <div className="moderation-section-heading">
             <div>
-              <span className="workspace-kicker">
-                MODERATION OPERATIONS
-              </span>
-
-              <h2>Moderation management areas</h2>
-
-              <p>
-                Proposed administrative areas for
-                community content safety and review.
-              </p>
+              <span className="moderation-kicker">CONTROL CENTRE</span>
+              <h2>Moderation overview</h2>
+              <p>Central areas for managing Community trust and safety.</p>
+            </div>
+            <div className="moderation-section-mark">
+              <Fingerprint size={25} />
             </div>
           </div>
 
-          <div className="management-grid">
-            {moderationAreas.map((area) => {
-              const Icon = area.icon;
+          <div className="moderation-overview-grid">
+            <article className="moderation-overview-card">
+              <div className="moderation-overview-icon">
+                <Flag size={21} />
+              </div>
+              <span>REPORT MANAGEMENT</span>
+              <strong>Member Reports</strong>
+              <small>Reporting system integration pending</small>
+            </article>
+
+            <article className="moderation-overview-card">
+              <div className="moderation-overview-icon">
+                <FileText size={21} />
+              </div>
+              <span>CONTENT OVERSIGHT</span>
+              <strong>Content Review</strong>
+              <small>Content review integration pending</small>
+            </article>
+
+            <article className="moderation-overview-card">
+              <div className="moderation-overview-icon">
+                <History size={21} />
+              </div>
+              <span>ADMINISTRATIVE HISTORY</span>
+              <strong>Case Records</strong>
+              <small>Audit integration pending</small>
+            </article>
+
+            <article className="moderation-overview-card">
+              <div className="moderation-overview-icon">
+                <ShieldCheck size={21} />
+              </div>
+              <span>PLATFORM PROTECTION</span>
+              <strong>Safety Governance</strong>
+              <small>Policy framework proposed</small>
+            </article>
+          </div>
+        </section>
+
+        <section className="workspace-section">
+          <div className="moderation-section-heading">
+            <div>
+              <span className="moderation-kicker">OPERATIONAL DEPARTMENTS</span>
+              <h2>Moderation management</h2>
+              <p>Dedicated areas for different forms of community content.</p>
+            </div>
+            <span className="moderation-count">06 DEPARTMENTS</span>
+          </div>
+
+          <div className="moderation-department-grid">
+            {departments.map((department) => {
+              const Icon = department.icon;
 
               return (
-                <article
-                  className="management-card"
-                  key={area.title}
-                >
-                  <div className="area-icon">
-                    <Icon size={22} />
+                <article className="moderation-department-card" key={department.title}>
+                  <div className={`moderation-department-icon ${department.color}`}>
+                    <Icon size={23} />
                   </div>
 
-                  <h3>{area.title}</h3>
+                  <div className="moderation-department-content">
+                    <h3>{department.title}</h3>
+                    <p>{department.description}</p>
+                  </div>
 
-                  <p>{area.description}</p>
-
-                  <div className="card-bottom">
-                    <span className="pending-dot" />
-                    <span>Integration pending</span>
+                  <div className="moderation-card-footer">
+                    <span className="moderation-pending">
+                      <CircleDot size={12} />
+                      Integration pending
+                    </span>
+                    <ChevronRight size={17} />
                   </div>
                 </article>
               );
@@ -294,203 +269,124 @@ export default function CommunityModerationPage() {
         </section>
 
         <section className="workspace-section">
-          <div className="workspace-section-heading">
+          <div className="moderation-section-heading">
             <div>
-              <span className="workspace-kicker">
-                REPORT CLASSIFICATION
-              </span>
-
-              <h2>Moderation report categories</h2>
-
-              <p>
-                Proposed categories for organising
-                reported content and safety concerns.
-              </p>
+              <span className="moderation-kicker">REPORT CLASSIFICATION</span>
+              <h2>Types of community reports</h2>
+              <p>Categories proposed for consistent report classification.</p>
             </div>
+            <Flag size={25} className="moderation-heading-icon" />
           </div>
 
-          <div className="information-panel">
-            {moderationCategories.map((category, index) => (
-              <div
-                className="information-row"
-                key={category.title}
-              >
-                <span className="workflow-number">
+          <div className="moderation-category-grid">
+            {categories.map(([title, description], index) => (
+              <article className="moderation-category-card" key={title}>
+                <span className="moderation-category-number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-
-                <Flag size={18} />
-
                 <div>
-                  <strong>{category.title}</strong>
-                  <p>{category.description}</p>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
                 </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="workspace-section">
+          <div className="moderation-section-heading">
+            <div>
+              <span className="moderation-kicker">CASE MANAGEMENT</span>
+              <h2>Moderation review process</h2>
+              <p>A proposed workflow for consistent case handling.</p>
+            </div>
+            <Activity size={25} className="moderation-heading-icon" />
+          </div>
+
+          <div className="moderation-timeline">
+            {stages.map(([title, description], index) => (
+              <div className="moderation-timeline-item" key={title}>
+                <div className="moderation-timeline-marker">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <div className="moderation-timeline-content">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+                {index < stages.length - 1 && (
+                  <div className="moderation-timeline-line" />
+                )}
               </div>
             ))}
           </div>
         </section>
 
         <section className="workspace-section">
-          <div className="workspace-section-heading">
+          <div className="moderation-section-heading">
             <div>
-              <span className="workspace-kicker">
-                CASE MANAGEMENT
-              </span>
-
-              <h2>Moderation review lifecycle</h2>
-
-              <p>
-                A proposed case workflow for structured
-                moderation assessment and resolution.
-              </p>
+              <span className="moderation-kicker">ADMINISTRATIVE TOOLS</span>
+              <h2>Moderation resources</h2>
+              <p>Tools planned for the authorised moderation team.</p>
             </div>
           </div>
 
-          <div className="information-panel">
-            {moderationStages.map((stage, index) => (
-              <div
-                className="information-row"
-                key={stage.title}
-              >
-                <span className="workflow-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <ClipboardCheck size={18} />
-
+          <div className="moderation-tools-grid">
+            {tools.map(([title, description, Icon]) => (
+              <article className="moderation-tool-card" key={title as string}>
+                <div className="moderation-tool-icon">
+                  <Icon size={21} />
+                </div>
                 <div>
-                  <strong>{stage.title}</strong>
-                  <p>{stage.description}</p>
+                  <h3>{title as string}</h3>
+                  <p>{description as string}</p>
                 </div>
-              </div>
+                <span>Planned</span>
+              </article>
             ))}
           </div>
         </section>
 
         <section className="workspace-section">
-          <div className="workspace-section-heading">
+          <div className="moderation-section-heading">
             <div>
-              <span className="workspace-kicker">
-                MODERATION RECORDS
-              </span>
-
-              <h2>Proposed moderation case information</h2>
-
-              <p>
-                Information categories for authorised
-                moderation case administration.
-              </p>
+              <span className="moderation-kicker">TRUST & SAFETY GOVERNANCE</span>
+              <h2>Our moderation safeguards</h2>
+              <p>Principles guiding a fair and secure community environment.</p>
             </div>
           </div>
 
-          <div className="information-panel">
-            {moderationRecordFields.map((field, index) => (
-              <div
-                className="information-row"
-                key={field}
-              >
-                <span className="workflow-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <FileText size={17} />
-                <span>{field}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="workspace-section">
-          <div className="workspace-section-heading">
-            <div>
-              <span className="workspace-kicker">
-                ADMINISTRATIVE CAPABILITIES
-              </span>
-
-              <h2>Planned moderation tools</h2>
-
-              <p>
-                Future capabilities for authorised
-                moderation administration.
-              </p>
-            </div>
-          </div>
-
-          <div className="management-grid">
-            {moderationTools.map((tool) => {
-              const Icon = tool.icon;
+          <div className="moderation-safeguard-grid">
+            {safeguards.map((item) => {
+              const Icon = item.icon;
 
               return (
-                <article
-                  className="management-card"
-                  key={tool.title}
-                >
-                  <div className="area-icon">
-                    <Icon size={22} />
-                  </div>
-
-                  <h3>{tool.title}</h3>
-
-                  <p>{tool.description}</p>
-
-                  <div className="card-bottom">
-                    <span className="pending-dot" />
-                    <span>Not connected</span>
-                  </div>
+                <article className="moderation-safeguard-card" key={item.title}>
+                  <Icon size={23} />
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </article>
               );
             })}
           </div>
         </section>
 
-        <section className="workspace-section">
-          <div className="workspace-section-heading">
-            <div>
-              <span className="workspace-kicker">
-                TRUST AND SAFETY GOVERNANCE
-              </span>
-
-              <h2>Moderation protection standards</h2>
-
-              <p>
-                Principles for fair and accountable
-                community moderation.
-              </p>
+        <section className="moderation-integration-panel">
+          <div className="moderation-integration-icon">
+            <Database size={29} />
+          </div>
+          <div>
+            <span className="moderation-kicker">SYSTEM INTEGRATION</span>
+            <h2>Moderation services are not connected yet</h2>
+            <p>
+              Live report queues, content review, enforcement actions,
+              case records and appeals will be connected after the
+              required database structures, permissions and audit
+              safeguards have been verified.
+            </p>
+            <div className="moderation-integration-status">
+              <Clock3 size={15} />
+              Awaiting implementation
             </div>
-          </div>
-
-          <div className="information-panel">
-            {moderationStandards.map((standard) => (
-              <div
-                className="information-row"
-                key={standard}
-              >
-                <ShieldCheck size={17} />
-                <span>{standard}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="workspace-empty">
-          <Database size={34} />
-
-          <h2>No live moderation system connected</h2>
-
-          <p>
-            Moderation queues, reports, investigations,
-            evidence review, enforcement actions and
-            appeals are not yet connected to the
-            Community platform. Future implementation
-            requires verified database access, appropriate
-            permissions, documented policies and audit controls.
-          </p>
-
-          <div className="workspace-empty-footer">
-            <Clock3 size={16} />
-            <span>
-              Awaiting verified moderation integration.
-            </span>
           </div>
         </section>
 
@@ -501,5 +397,4 @@ export default function CommunityModerationPage() {
       </div>
     </main>
   );
-}
-      
+      }
