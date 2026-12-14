@@ -839,14 +839,6 @@ const [assetMessage, setAssetMessage] = useState("");
   </div>
 )}
 
-                  <p className="vx-note">
-                    These asset categories match the existing
-                    company-assets API. Upload and deletion
-                    controls will be added in the integration stage.
-                  </p>
-                </div>
-              )}
-
               {activeSection === "documents" && (
                 <div className="vx-panel">
                   <div className="vx-panel-heading">
