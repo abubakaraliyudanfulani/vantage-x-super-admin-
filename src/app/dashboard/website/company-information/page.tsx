@@ -173,6 +173,13 @@ const [assetMessage, setAssetMessage] = useState("");
       setAssetsLoading(false);
     }
   }, []);
+
+  
+  useEffect(() => {
+    loadCompany();
+    loadAssets();
+  }, [loadCompany, loadAssets]);
+  
   
   const uploadAsset = async (
   assetType: CompanyAsset["asset_type"],
