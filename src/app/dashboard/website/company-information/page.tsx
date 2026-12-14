@@ -55,6 +55,14 @@ type CompanyInformation = {
   publication_status: "draft" | "published";
 };
 
+type CompanyAsset = {
+  id: string;
+  type: "company_logo" | "ceo_portrait" | "company_profile";
+  file_name: string;
+  file_url: string;
+  created_at?: string;
+};
+
 const initialCompany: CompanyInformation = {
   name: "VANTAGE X GROUP LTD",
   division: "Estates & Co.",
