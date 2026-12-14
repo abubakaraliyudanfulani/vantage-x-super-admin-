@@ -325,11 +325,12 @@ export default function DepartmentsManagementPage() {
 
       <section className="departments-management-panel">
         <div className="departments-panel-heading">
-          <div>
-            <h2>Corporate Directory</h2>
-            <p>Manage your organisation&apos;s structure and business units.</p>
+  <div>
+    <h2>Corporate Directory</h2>
+    <p>Manage your organisation&apos;s structure and business units.</p>
+  </div>
 
-          <button
+  <button
             className="departments-refresh-button"
             onClick={() => void loadDepartments()}
             disabled={loading}
