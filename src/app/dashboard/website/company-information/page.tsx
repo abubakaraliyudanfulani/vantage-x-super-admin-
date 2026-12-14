@@ -767,35 +767,58 @@ const [assetMessage, setAssetMessage] = useState("");
                 </div>
               )} 
 
-                            {activeSection === "media" && (
-                <div className="vx-panel">
-                  <div className="vx-panel-heading">
-                    <div>
-                      <span>BRAND ASSETS</span>
-                      <h2>Media library</h2>
-                    </div>
-                    <ImageIcon size={28} />
-                  </div>
+                {activeSection === "media" && (
+  <div className="vx-panel">
+    <div className="vx-panel-heading">
+      <div>
+        <span>BRAND ASSETS</span>
+        <h2>Media library</h2>
+      </div>
+      <ImageIcon size={28} />
+    </div>
 
-                  <div className="vx-media-grid">
-                    <article className="vx-media-card">
-                      <ImageIcon size={30} />
-                      <h3>Company logo</h3>
-                      <p>Official corporate identity artwork.</p>
-                    </article>
+    {assetMessage && (
+      <div className="vx-alert success">
+        {assetMessage}
+      </div>
+    )}
 
-                    <article className="vx-media-card">
-                      <Users size={30} />
-                      <h3>CEO portrait</h3>
-                      <p>Founder and CEO profile photograph.</p>
-                    </article>
+    {assetError && (
+      <div className="vx-alert error">
+        {assetError}
+      </div>
+    )}
 
-                    <article className="vx-media-card">
-                      <FileText size={30} />
-                      <h3>Company profile</h3>
-                      <p>Official company profile document.</p>
-                    </article>
-                  </div>
+    {assetsLoading ? (
+      <div className="vx-loading">
+        Loading company assets...
+      </div>
+    ) : (
+      <div className="vx-media-grid">
+        {renderAssetCard(
+          "company_logo",
+          "Company logo",
+          "Official corporate identity artwork.",
+          "image/png,image/jpeg,image/webp"
+        )}
+
+        {renderAssetCard(
+          "ceo_portrait",
+          "CEO portrait",
+          "Founder and CEO profile photograph.",
+          "image/png,image/jpeg,image/webp"
+        )}
+
+        {renderAssetCard(
+          "company_profile",
+          "Company profile",
+          "Official company profile PDF document.",
+          "application/pdf"
+        )}
+      </div>
+    )}
+  </div>
+)}
 
                   <p className="vx-note">
                     These asset categories match the existing
