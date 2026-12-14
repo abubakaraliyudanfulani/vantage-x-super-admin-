@@ -168,8 +168,9 @@ const [assetMessage, setAssetMessage] = useState("");
   }, []);
 
   useEffect(() => {
-    loadCompany();
-  }, [loadCompany]);
+  loadCompany();
+  loadAssets();
+}, [loadCompany, loadAssets]);
 
   const saveCompany = async (
     status: "draft" | "published"
