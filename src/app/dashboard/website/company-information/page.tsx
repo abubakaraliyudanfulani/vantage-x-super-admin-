@@ -166,6 +166,38 @@ const [assetMessage, setAssetMessage] = useState("");
       setAssetsLoading(false);
     }
   }, []);
+  
+  const uploadAsset = async (
+  type: CompanyAsset["type"],
+  file: File
+) => {
+  setAssetError("");
+  setAssetMessage("");
+
+  const formData = new FormData();
+  formData.append("type", type);
+  formData.append("file", file);
+
+  try {
+    const response = await fetch("/api/company-assets", {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Asset upload failed.");
+    }
+
+    setAssetMessage("File uploaded successfully.");
+    await loadAssets();
+  } catch (err) {
+    setAssetError(
+      err instanceof Error ? err.message : "Unable to upload file."
+    );
+  }
+};
 
   useEffect(() => {
   loadCompany();
