@@ -327,6 +327,25 @@ const [assetMessage, setAssetMessage] = useState("");
     </article>
   );
 };
+      const saveCompany = async (
+    status: "draft" | "published"
+  ) => {
+    setSaving(true);
+    setError("");
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/company-information", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...company,
+          publication_status: status,
+        }),
+      });
+
       const result = await response.json();
 
       if (!response.ok) {
