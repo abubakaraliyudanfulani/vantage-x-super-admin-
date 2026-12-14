@@ -254,7 +254,79 @@ const [assetMessage, setAssetMessage] = useState("");
     );
   }
 };
-  
+
+  const renderAssetCard = (
+  assetType: CompanyAsset["asset_type"],
+  title: string,
+  description: string,
+  accept: string
+) => {
+  const asset = assets.find(
+    (item) => item.asset_type === assetType
+  );
+
+  return (
+    <article className="vx-media-card" key={assetType}>
+      <ImageIcon size={30} />
+
+      <h3>{title}</h3>
+      <p>{description}</p>
+
+      {asset ? (
+        <div className="vx-asset-preview">
+          {assetType === "company_profile" ? (
+            <a
+              href={asset.public_url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View company profile PDF
+            </a>
+          ) : (
+            <img
+              src={asset.public_url}
+              alt={title}
+              className="vx-asset-image"
+            />
+          )}
+
+          <p>{asset.file_name}</p>
+
+          <button
+            type="button"
+            className="vx-secondary"
+            onClick={() => void deleteAsset(assetType)}
+          >
+            <Trash2 size={15} />
+            Delete asset
+          </button>
+        </div>
+      ) : (
+        <p>No file uploaded yet.</p>
+      )}
+
+      <label className="vx-primary vx-upload-label">
+        <Upload size={15} />
+        {asset ? "Replace file" : "Upload file"}
+
+        <input
+          type="file"
+          accept={accept}
+          hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+
+            if (file) {
+              void uploadAsset(assetType, file);
+            }
+
+            event.target.value = "";
+          }}
+        />
+      </label>
+    </article>
+  );
+};
       const result = await response.json();
 
       if (!response.ok) {
