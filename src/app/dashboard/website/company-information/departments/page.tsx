@@ -327,8 +327,7 @@ export default function DepartmentsManagementPage() {
         <div className="departments-panel-heading">
           <div>
             <h2>Corporate Directory</h2>
-            <p>Manage your organisation's structure and business units.</p>
-          </div>
+            <p>Manage your organisation&apos;s structure and business units.</p>
 
           <button
             className="departments-refresh-button"
