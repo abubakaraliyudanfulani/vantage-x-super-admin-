@@ -175,14 +175,14 @@ const [assetMessage, setAssetMessage] = useState("");
   }, []);
   
   const uploadAsset = async (
-  type: CompanyAsset["type"],
+  assetType: CompanyAsset["asset_type"],
   file: File
 ) => {
   setAssetError("");
   setAssetMessage("");
 
   const formData = new FormData();
-  formData.append("type", type);
+  formData.append("asset_type", assetType);
   formData.append("file", file);
 
   try {
@@ -194,45 +194,25 @@ const [assetMessage, setAssetMessage] = useState("");
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.error || "Asset upload failed.");
+      throw new Error(
+        result.error || "Asset upload failed."
+      );
     }
 
-    setAssetMessage("File uploaded successfully.");
+    setAssetMessage(
+      result.message || "Asset uploaded successfully."
+    );
+
     await loadAssets();
   } catch (err) {
     setAssetError(
-      err instanceof Error ? err.message : "Unable to upload file."
+      err instanceof Error
+        ? err.message
+        : "Unable to upload file."
     );
   }
 };
-
-  useEffect(() => {
-  loadCompany();
-  loadAssets();
-}, [loadCompany, loadAssets]);
-
-  const saveCompany = async (
-    status: "draft" | "published"
-  ) => {
-    setSaving(true);
-    setMessage("");
-    setError("");
-
-    try {
-      const response = await fetch(
-        "/api/company-information",
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            ...company,
-            publication_status: status,
-          }),
-        }
-      );
-
+  
       const result = await response.json();
 
       if (!response.ok) {
