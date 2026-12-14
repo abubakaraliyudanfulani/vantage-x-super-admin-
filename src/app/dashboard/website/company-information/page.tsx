@@ -212,6 +212,48 @@ const [assetMessage, setAssetMessage] = useState("");
     );
   }
 };
+
+  const deleteAsset = async (
+  assetType: CompanyAsset["asset_type"]
+) => {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this company asset?"
+  );
+
+  if (!confirmed) return;
+
+  setAssetError("");
+  setAssetMessage("");
+
+  try {
+    const response = await fetch(
+      `/api/company-assets?asset_type=${assetType}`,
+      {
+        method: "DELETE",
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Unable to delete asset."
+      );
+    }
+
+    setAssetMessage(
+      result.message || "Asset deleted successfully."
+    );
+
+    await loadAssets();
+  } catch (err) {
+    setAssetError(
+      err instanceof Error
+        ? err.message
+        : "Unable to delete asset."
+    );
+  }
+};
   
       const result = await response.json();
 
