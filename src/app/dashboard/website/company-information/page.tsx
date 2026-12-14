@@ -85,6 +85,10 @@ export default function CompanyInformationPage() {
 
   const [company, setCompany] =
     useState<CompanyInformation>(initialCompany);
+  const [assets, setAssets] = useState<CompanyAsset[]>([]);
+const [assetsLoading, setAssetsLoading] = useState(false);
+const [assetError, setAssetError] = useState("");
+const [assetMessage, setAssetMessage] = useState("");
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -130,6 +134,36 @@ export default function CompanyInformationPage() {
       );
     } finally {
       setLoading(false);
+    }
+  }, []);
+
+    const loadAssets = useCallback(async () => {
+    setAssetsLoading(true);
+    setAssetError("");
+
+    try {
+      const response = await fetch("/api/company-assets", {
+        method: "GET",
+        cache: "no-store",
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.error || "Unable to load company assets."
+        );
+      }
+
+      setAssets(Array.isArray(data.assets) ? data.assets : []);
+    } catch (err) {
+      setAssetError(
+        err instanceof Error
+          ? err.message
+          : "Unable to load company assets."
+      );
+    } finally {
+      setAssetsLoading(false);
     }
   }, []);
 
