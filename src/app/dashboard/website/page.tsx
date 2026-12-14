@@ -23,12 +23,13 @@ import {
 
 const managementAreas = [
   {
-    icon: Building2,
-    title: "Company Information",
-    description:
-      "Manage the corporate identity, company overview, leadership information and official business details.",
-    status: "Integration pending",
-  },
+{
+  icon: Building2,
+  title: "Company Information",
+  description:
+    "Manage the corporate identity, company overview, leadership information and official business details.",
+  status: "Available",
+},
   {
     icon: BriefcaseBusiness,
     title: "Services Management",
