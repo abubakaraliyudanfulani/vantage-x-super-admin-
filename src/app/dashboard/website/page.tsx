@@ -23,8 +23,7 @@ import {
 
 const managementAreas = [
   {
-{
-  icon: Building2,
+    icon: Building2,
   title: "Company Information",
   description:
     "Manage the corporate identity, company overview, leadership information and official business details.",
